@@ -356,11 +356,19 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .orb-settings svg{stroke-width:1.65}
 @media(min-width:560px){.orb-settings{top:calc(5.4 * var(--unit) + 12px)}}
 @media(hover:hover){.orb-settings:hover{background:var(--cream)}}
-.orb{display:grid;place-items:center;width:min(62cqw,48cqh,284px);aspect-ratio:1;position:relative;border-radius:50%;outline-offset:12px;isolation:isolate}
+.orb{display:grid;place-items:center;width:min(62cqw,48cqh,284px);aspect-ratio:1;position:relative;border-radius:50%;isolation:isolate;appearance:none;-webkit-appearance:none;border:0;box-shadow:none}
+/* Keep keyboard focus inside the moving surface, independent of its scale. */
+.orb:focus{outline:none}
+.orb:focus-visible .orb-mark{display:none}
+.orb-key{position:absolute;pointer-events:none}
+.orb-key svg{display:none}
+.orb:focus-visible:is([data-playback=idle],[data-playback=paused]) .orb-key svg:first-child,
+.orb:focus-visible[data-playback=playing] .orb-key svg:nth-child(2),
+.orb:focus-visible[data-playback=loading] .orb-key svg:last-child{display:block}
 .orb canvas{display:block;width:100%;height:100%;border-radius:50%;background:var(--sage);will-change:transform}
 .orb[data-playback=paused] canvas{filter:saturate(.73)}
 .orb-mark{position:absolute;inset:0;display:grid;place-items:center;opacity:0;color:var(--ink);pointer-events:none}
-.orb-mark svg{width:50px;height:50px;padding:13px;background:#ffffffde;border-radius:50%}
+.orb-mark svg,.orb-key svg{width:50px;height:50px;padding:13px;background:#ffffffde;border-radius:50%}
 .player-notice{position:absolute;bottom:13%;padding:0 24px;color:var(--muted);font-size:.88rem;text-align:center}
 .settings-note{font-size:.87rem;color:var(--muted);line-height:1.5;margin:16px 4px 0}
 #sheet .summary .row{min-height:70px;padding-block:14px}
@@ -493,6 +501,8 @@ function mountOrb(button,reduced){
   const size=Math.min(420,Math.max(280,Math.ceil(button.offsetWidth*devicePixelRatio)));
   canvas.width=canvas.height=size;
   const frame=ctx.createImageData(size,size), data=frame.data;
+  // Keep any pixels sampled just beyond the animated rim white on an opaque canvas.
+  data.fill(255);
   const clamp=v=>Math.min(1,Math.max(0,v));
   const bell=x=>1/(1+x*x);
   const smooth=x=>{const a=clamp(x);return a*a*(3-2*a);};
@@ -746,6 +756,7 @@ function playerPage(){
   return `<h1 class="sr" tabindex="-1">Your morning brief</h1>
     <button class="orb" data-action="orb" aria-label="Play morning brief" title="Play morning brief" data-playback="idle">
       <canvas aria-hidden="true"></canvas><span class="orb-mark" aria-hidden="true"></span>
+      <span class="orb-key" aria-hidden="true">${icon('play',24)}${icon('pause',24)}${icon('stop',24)}</span>
     </button>
     <button class="orb-settings" data-action="settings" aria-label="Settings" title="Settings">${icon('settings',25)}</button>
     <p class="player-notice" role="status" hidden></p>`;

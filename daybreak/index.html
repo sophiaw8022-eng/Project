@@ -509,14 +509,29 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .pref-group{min-width:0;border-radius:21px;border:1px solid #eaeae6;padding-inline:15px}
 .pref-row,.speed-row label{display:flex;align-items:center;gap:11px;font-size:.94rem;letter-spacing:-.022em;font-weight:520;width:100%;text-align:left}
 .pref-row{min-height:53px}
-.pref-row+.pref-row,.speed-row{border-top:1px solid var(--line)}
+.pref-group>:is(.pref-row,.pref-picker):not(:first-child),.speed-row{border-top:1px solid var(--line)}
 .pref-row>svg:first-child,.speed-row svg{color:#788961;stroke-width:1.85}
 .pref-row>span{flex:1}
-.pref-row small,.pref-row select,.pref-row>svg:last-child{font-size:.88rem;color:var(--muted);letter-spacing:-.016em;font-weight:445}
+.pref-row small,.pref-row>svg:last-child{font-size:.88rem;color:var(--muted);letter-spacing:-.016em;font-weight:445}
 .pref-row>svg:last-child{margin-left:-5px}
-.pref-row select{cursor:pointer;max-width:58%;border:0;appearance:none;-webkit-appearance:none;background:transparent;text-align:right;text-align-last:right;min-height:46px;min-width:80px;padding-right:19px;margin-right:-25px;font-family:inherit;z-index:1}
-.pref-row select+svg{pointer-events:none}
-.pref-row select{padding-right:26px}
+.pref-picker{position:relative}
+.pref-trigger>.pref-value{flex:0 1 auto;min-width:0;max-width:65%;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 10px 4px 13px;background:var(--cream);color:#535d45;font-size:.86rem;font-weight:530;letter-spacing:-.018em;border-radius:18px;transition:background var(--swift)}
+.pref-value span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pref-value svg{stroke-width:2;transition:transform var(--swift)}
+.pref-trigger[aria-expanded=true] .pref-value{background:var(--sand);color:var(--ink)}
+.pref-trigger[aria-expanded=true] .pref-value svg{transform:rotate(180deg)}
+.pref-menu{position:absolute;right:-5px;z-index:2;width:max-content;min-width:min(175px,100%);max-width:100%;padding:6px;background:white;border-radius:19px;border:1px solid #2229190c;box-shadow:0 4px 12px #272a1c0b,0 12px 36px #3234211a;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;animation:pref-in .17s cubic-bezier(.22,.8,.22,1)}
+#choices-start{min-width:min(192px,100%)}
+.pref-menu button{display:flex;align-items:center;justify-content:space-between;gap:22px;width:100%;min-height:44px;padding:8px 13px;border-radius:13px;font-size:.91rem;font-weight:480;letter-spacing:-.02em;text-align:left}
+.pref-menu button[aria-selected=true]{background:var(--cream);color:#465333;font-weight:600}
+.pref-menu button svg{visibility:hidden;color:#63764b;stroke-width:2.45}
+.pref-menu button[aria-selected=true] svg{visibility:visible}
+.pref-trigger:focus-visible,.pref-menu button:focus-visible{outline:2px solid var(--sage);outline-offset:-2px;border-radius:13px}
+@keyframes pref-in{from{opacity:0;transform:scale(.96)}}
+@media(hover:hover){
+ .pref-trigger:hover .pref-value{background:var(--sand)}
+ .pref-menu button[aria-selected=false]:hover{background:#f7f7f4}
+}
 .pref-row img{width:28px;border-radius:24%;box-shadow:0 0 0 .5px #0001}
 .speed-row{padding:13px 0 12px}
 .speed-row output{margin-left:auto;font-variant-numeric:tabular-nums;color:#5d7046;font-weight:610}
@@ -554,7 +569,7 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
  .prefs-head h2{font-size:1.2rem}
  .pref-group{padding-inline:12px}
  .pref-row,.speed-row label{gap:8px;font-size:.875rem}
- .pref-row select,.pref-row small{font-size:.82rem}
+ .pref-trigger>.pref-value,.pref-row small{font-size:.82rem}
  .count-row{padding-left:0}
  .topic-edit{font-size:.73rem}
 }
@@ -1141,9 +1156,96 @@ function muted(app,id,text){
   });
 }
 function selectPref(id,label,items,selected,symbol){
-  return `<label class="pref-row">${symbol?icon(symbol):''}<span>${label}</span>
-    <select data-pref="${id}" aria-label="${label}">${Object.entries(items).map(([value,title])=>
-      `<option value="${safe(value)}" ${value===selected?'selected':''}>${safe(title)}</option>`).join('')}</select>${icon('down',14)}</label>`;
+  const choices=Object.entries(items).map(([value,title])=>
+    `<button role="option" tabindex="-1" aria-selected="${value===selected}" data-choice="${safe(value)}">
+      <span>${safe(title)}</span>${icon('check',17)}</button>`).join('');
+  return `<div class="pref-picker">
+    <button class="pref-row pref-trigger" data-pref="${id}" aria-haspopup="listbox" aria-controls="choices-${id}" aria-expanded="false">
+      ${icon(symbol)}<span>${label}</span>
+      <span class="pref-value"><span>${safe(items[selected])}</span>${icon('down',14)}</span>
+    </button>
+    <div role="listbox" id="choices-${id}" class="pref-menu" aria-label="${label}" hidden>${choices}</div>
+  </div>`;
+}
+function closePicker(restore=true){
+  const trigger=$('.pref-trigger[aria-expanded=true]',sheet);
+  if(!trigger)return;
+  trigger.setAttribute('aria-expanded','false');
+  trigger.nextElementSibling.hidden=true;
+  if(restore)trigger.focus({preventScroll:true});
+}
+function positionPicker(trigger){
+  const menu=trigger.nextElementSibling;
+  const bounds=sheet.getBoundingClientRect(),row=trigger.getBoundingClientRect();
+  const scale=bounds.height/sheet.offsetHeight;
+  let above=(row.top-$('.prefs-head',sheet).getBoundingClientRect().bottom)/scale-4;
+  let below=(bounds.bottom-row.bottom)/scale-10;
+  const height=menu.offsetHeight;
+  // Move the settings list just enough to leave the selected field visible.
+  if(Math.max(above,below)<height){
+    const start=sheet.scrollTop;
+    const remaining=sheet.scrollHeight-sheet.clientHeight-start;
+    sheet.scrollTop+=below+remaining>=above+start?height-below:above-height;
+    above-=sheet.scrollTop-start;
+    below+=sheet.scrollTop-start;
+  }
+  const up=below<height&&above>below;
+  menu.style.maxHeight=Math.max(48,up?above:below)+'px';
+  menu.style.top=(up?3-menu.offsetHeight:trigger.offsetHeight-3)+'px';
+  menu.style.transformOrigin=up?'right bottom':'right top';
+}
+function focusChoice(item){
+  const menu=item.parentElement;
+  item.focus({preventScroll:true});
+  if(item.offsetTop<menu.scrollTop+5)menu.scrollTop=item.offsetTop-5;
+  else if(item.offsetTop+item.offsetHeight>menu.scrollTop+menu.clientHeight-5)
+    menu.scrollTop=item.offsetTop+item.offsetHeight-menu.clientHeight+5;
+}
+function togglePicker(trigger){
+  if(trigger.getAttribute('aria-expanded')==='true')return closePicker();
+  closePicker(false);
+  const menu=trigger.nextElementSibling;
+  menu.style.cssText='top:0;visibility:hidden;max-height:none';
+  menu.hidden=false;
+  trigger.setAttribute('aria-expanded','true');
+  positionPicker(trigger);
+  menu.style.visibility='';
+  focusChoice($('[aria-selected=true]',menu)||menu.firstElementChild);
+}
+function choosePref(item){
+  const menu=item.parentElement,trigger=menu.previousElementSibling;
+  const field=trigger.dataset.pref,value=item.dataset.choice;
+  closePicker();
+  if(field==='start'){
+    pendingPlace=value==='place';
+    if(value==='transit')Object.assign(state,{start:'location',trigger:'transit'});
+    else if(!pendingPlace)state.start=value;
+    updatePref();
+    redrawPrefs(pendingPlace?'#pref-place':'[data-pref=start]');
+    const follow=pendingPlace?$('#pref-place'):value==='transit'?$('[data-pref=transit]'):value==='later'?$('[data-pref=delay]'):null;
+    follow?.scrollIntoView({block:'nearest'});
+  }else if(state[field]!==value){
+    state[field]=value;
+    $('.pref-value span',trigger).textContent=$('span',item).textContent;
+    for(const choice of menu.children)choice.setAttribute('aria-selected',String(item===choice));
+    updatePref();
+  }
+}
+function pickerKeys(event){
+  const {target,key}=event;
+  if(target.matches('.pref-trigger')&&['ArrowUp','ArrowDown'].includes(key)){
+    event.preventDefault();togglePicker(target);return;
+  }
+  const menu=target.closest('.pref-menu');
+  if(!menu)return;
+  if(key==='Tab'){closePicker();return;}
+  if(key==='Escape'){event.preventDefault();event.stopPropagation();closePicker();return;}
+  const items=Array.from(menu.children),index=items.indexOf(target);
+  const next={ArrowDown:(index+1)%items.length,ArrowUp:(index+items.length-1)%items.length,Home:0,End:items.length-1};
+  if(Object.hasOwn(next,key)){
+    event.preventDefault();
+    focusChoice(items[next[key]]);
+  }
 }
 function prefLink(id,label,symbol,value){
   return `<button class="pref-row" data-panel="${id}">${icon(symbol)}<span>${label}</span><small>${value}</small>${icon('right',15)}</button>`;
@@ -1258,6 +1360,8 @@ function setPlace(){
 }
 function prefsClick(button){
   const d=button.dataset;
+  if(button.matches('.pref-trigger'))return togglePicker(button);
+  if(d.choice!=null)return choosePref(button);
   if(d.panel)return changePanel(d.panel);
   if(d.action==='donePrefs'){
     if($('#pref-place'))setPlace();
@@ -1288,22 +1392,24 @@ function prefsClick(button){
   redrawPrefs(d.toggle?`[data-toggle="${d.toggle}"][data-id="${d.id}"]`:d.delta?`[data-pref="${$('input',button.parentElement).dataset.pref}"]`:'#block-word');
 }
 function bindSettings(){
+sheet.addEventListener('keydown',pickerKeys);
+root.addEventListener('click',e=>{
+  const menu=$('.pref-menu:not([hidden])',sheet);
+  if(!menu||menu.parentElement.contains(e.target))return;
+  closePicker(!e.target.closest('button,input'));
+  if(e.target===shade)e.stopPropagation();
+},true);
+window.addEventListener('resize',()=>closePicker(false));
+for(const type of ['wheel','touchmove'])sheet.addEventListener(type,e=>{
+  if(!e.target.closest('.pref-menu'))closePicker(false);
+},{passive:true});
 sheet.addEventListener('change',({target:t})=>{
-  const field=t.dataset.pref;
-  if(!field)return;
-  if(field==='start'){
-    pendingPlace=t.value==='place';
-    if(t.value==='transit')Object.assign(state,{start:'location',trigger:'transit'});
-    else if(!pendingPlace)state.start=t.value;
-  }else if(t.type==='number'){
-    t.value=state[field]=Math.max(1,Math.min(+t.max,Math.round(+t.value||state[field])));
-    const buttons=$$('button',t.parentElement);
-    buttons[0].disabled=t.value==='1';
-    buttons[1].disabled=t.value===t.max;
-    return updatePref();
-  }else state[field]=t.value;
+  if(!t.dataset.pref||t.type!=='number')return;
+  t.value=state[t.dataset.pref]=Math.max(1,Math.min(+t.max,Math.round(+t.value||state[t.dataset.pref])));
+  const buttons=$$('button',t.parentElement);
+  buttons[0].disabled=t.value==='1';
+  buttons[1].disabled=t.value===t.max;
   updatePref();
-  if(field==='start')redrawPrefs(pendingPlace?'#pref-place':'[data-pref=start]');
 });
 sheet.addEventListener('input',({target:t})=>{
   if(t.id==='block-word'){

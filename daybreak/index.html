@@ -179,8 +179,7 @@ h1,h2,h3,p{margin:0}
 .hero svg{height:100%;max-width:100%;overflow:visible}
 h1{font-size:1.85rem;line-height:1.16;letter-spacing:-.053em;font-weight:660;text-wrap:balance}
 .intro h1{margin:12px auto 9px}
-.intro p,.sheet-caption,.subtext,.caption{font-size:.953125rem;line-height:1.45;letter-spacing:-.015em;font-weight:415;color:var(--muted);text-wrap:pretty}
-.intro p{max-width:305px;margin:auto;text-wrap:balance}
+.caption{letter-spacing:-.015em;font-weight:415;color:var(--muted);text-wrap:pretty}
 .apps .intro{margin-top:clamp(2px,calc(var(--unit) * 5 - 40px),12px);margin-bottom:clamp(15px,calc(var(--unit) * 6 - 28px),26px)}
 .apps .hero{height:clamp(70px,calc(var(--unit) * 23 - 96px),113px)}
 .apps .intro h1{margin:clamp(6px,calc(var(--unit) * 2 - 10px),10px) auto 7px}
@@ -280,7 +279,6 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 #sheet:before{content:"";display:block;margin:0 auto 14px;border-radius:99px;background:var(--sand);height:5px;width:40px}
 .sheet-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .sheet-header h2{font-size:1.53rem;line-height:1.2;letter-spacing:-.042em;font-weight:655}
-.sheet-caption{margin-bottom:18px;font-size:.925rem}
 .close{border:0;background:var(--faint)}
 #sheet>.primary{margin-top:22px}
 .topic{min-height:65px}
@@ -299,7 +297,6 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 }
 @container(max-height:800px){
  .apps .intro{margin-bottom:14px;margin-top:0}
- .apps .intro p{font-size:.91rem}
  .intro h1{margin-top:6px}
  .apps .hero{height:clamp(60px,calc(26cqh - 119px),90px)}
  .apps .tile{min-height:clamp(78px,calc(11cqh - 1px),90px);gap:6px;padding-top:8px}
@@ -321,7 +318,6 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
  .home{height:21px}
  .intro{margin-top:3px;margin-bottom:18px}
  .hero{height:86px}
- .intro p{font-size:.91rem}
  .field-label:not(:first-child),.listen{margin-top:17px}
  .choice{padding:12px}
 }
@@ -352,10 +348,12 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .player #navigation,.player #actions{display:none}
 .player #scroll{position:static;overflow:visible}
 #page.orb-page{padding:0;position:absolute;inset:0;display:grid;place-items:center}
-.orb-settings{position:absolute;right:calc(var(--edge) - 7px);top:calc(14px + env(safe-area-inset-top));display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--ink)}
-.orb-settings svg{stroke-width:1.65}
-@media(min-width:560px){.orb-settings{top:calc(5.4 * var(--unit) + 12px)}}
-@media(hover:hover){.orb-settings:hover{background:var(--cream)}}
+.orb-settings,.orb-calendar{position:absolute;top:calc(14px + env(safe-area-inset-top));display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--ink)}
+.orb-settings{right:calc(var(--edge) - 7px)}
+.orb-calendar{left:calc(var(--edge) - 7px)}
+.orb-settings svg,.orb-calendar svg{stroke-width:1.65}
+@media(min-width:560px){.orb-settings,.orb-calendar{top:calc(5.4 * var(--unit) + 12px)}}
+@media(hover:hover){.orb-settings:hover,.orb-calendar:hover{background:var(--cream)}}
 .orb{display:grid;place-items:center;width:min(62cqw,48cqh,284px);aspect-ratio:1;position:relative;border-radius:50%;isolation:isolate;appearance:none;-webkit-appearance:none;border:0;box-shadow:none}
 /* Keep keyboard focus inside the moving surface, independent of its scale. */
 .orb:focus{outline:none}
@@ -407,7 +405,7 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .filter-note{color:var(--muted);font-size:.86rem}
 .sheet-footer{padding-top:17px}
 @container(max-height:590px){
- #sheet[data-kind=interests] .sheet-caption,#sheet[data-kind=interests]:before{display:none}
+ #sheet[data-kind=interests]:before{display:none}
  #sheet[data-kind=interests]{max-height:100%;padding-bottom:10px}
  .sheet-footer{padding-top:8px}
 }
@@ -437,6 +435,44 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .spoken p{transition:color var(--swift);margin-bottom:11px}
 .spoken p[aria-current]{color:var(--ink);font-weight:525}
 .player-notice{top:calc(var(--tabs) - 54px);bottom:auto;background:white}
+.apps .intro{margin-block:clamp(4px,6cqh - 35px,20px) clamp(18px,4cqh,34px)}
+.duration .intro h1{max-width:330px}
+.duration .intro,.voice .intro,.timing .intro{margin-bottom:clamp(20px,5cqh,44px)}
+.timing .intro{margin-top:clamp(4px,5cqh - 24px,24px)}
+.intro h1,.apps .intro h1{margin-top:clamp(7px,1.8cqh,18px)}
+@container(max-height:740px){
+ .apps .intro{margin-block:0 16px}
+ .timing .intro{margin-block:4px 18px}
+}
+/* Calendar and daily reading share the same sheet. */
+#sheet:is([data-kind=calendar],[data-kind=episode]){padding-inline:clamp(15px,5.7cqw,25px)}
+#sheet[data-kind=episode]{display:flex;flex-direction:column;height:min(74cqh,610px);overflow:hidden}
+#sheet[data-kind=episode] :is(.date-nav,.sheet-header){flex-shrink:0}
+.date-nav,.date-arrow,.month-back,.month-grid button,.month-grid button span,.episode-copy h3{display:flex;align-items:center}
+.month-back{min-height:44px;gap:4px;font-size:.92rem;font-weight:550;letter-spacing:-.025em;color:#5e6c4c}
+.date-nav{margin:7px 0 15px;letter-spacing:-.035em}
+.date-nav h2,.date-nav h3{margin-right:auto;line-height:1.25;font-size:clamp(1.06rem,5cqw,1.23rem);letter-spacing:-.035em;font-weight:600}
+.date-nav h2{font-size:clamp(1.18rem,5.8cqw,1.45rem)}
+.date-nav button{width:42px;height:44px;justify-content:center;border-radius:50%}
+.date-nav [data-action=today]{color:#5d6d48;width:auto;padding:0 6px;letter-spacing:-.018em;font-size:.855rem;font-weight:560}
+.date-nav button:last-child{margin-right:-8px}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:clamp(1px,.42cqh,4px);text-align:center;font-variant-numeric:tabular-nums}
+.month-grid>span{color:var(--muted);font-size:.778rem;font-weight:520;padding:5px 0 10px}
+.month-grid button{height:clamp(41px,5.5cqh,48px);justify-content:center;font-size:.96rem;font-weight:480;border-radius:22px}
+.month-grid button span{width:min(39px,99%);aspect-ratio:1;border-radius:50%;justify-content:center}
+.month-grid [aria-current=date] span{background:var(--sage);font-weight:655;color:#10150a}
+.month-grid button:active span,.date-arrow:active{background:var(--sand)}
+@media(hover:hover){
+ .month-grid button:not([aria-current]):hover span,.date-arrow:hover{background:var(--cream)}
+}
+.episode-copy{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 2px 12px;font-size:1.005rem;line-height:1.65;letter-spacing:-.014em}
+.episode-copy:focus-visible{outline:1px solid var(--sand)}
+.episode-copy h3{font-size:.88rem;font-weight:530;color:var(--muted);gap:9px;min-height:25px;margin-bottom:17px}
+.episode-copy h3 span{background:var(--cream);font-size:.75rem;border-radius:12px;padding:4px 9px}
+.episode-copy p+p{margin-top:15px}
+@container(max-height:500px){
+ #sheet[data-kind=episode]{height:94cqh}
+}
 @media(prefers-reduced-motion:reduce){
  .orb[data-playback=playing] canvas{filter:contrast(1.16)}
 }
@@ -518,6 +554,7 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
   "none": "No new stories match your interests this morning."
 }, cues = {"River-Faster": {"Gentle": [0.0, 3.32108], "calendar": [3.32108, 2.30879], "weather": [5.62988, 3.72475], "gmail": [9.35463, 2.64412], "messages": [11.99875, 2.81392], "reminders": [14.81267, 2.47204], "canvas": [17.28471, 2.98533], "whatsapp": [20.27004, 3.05879], "sleep": [23.32883, 2.63658], "exercise": [25.96542, 2.64729], "cycle": [28.61271, 2.64262], "news": [31.25533, 2.81229], "spotify": [34.06762, 2.39904], "slack": [36.46667, 2.81154], "outlook": [39.27821, 2.64425], "mail": [41.92246, 2.38567], "discord": [44.30812, 3.05875], "wechat": [47.36688, 2.47987], "telegram": [49.84675, 2.72779], "music": [52.57454, 2.8105], "googlenews": [55.38504, 2.55788], "Upbeat": [57.94292, 2.97808], "Direct": [60.921, 2.22996], "x": [63.15096, 3.15587], "tech": [66.30683, 3.48717], "business": [69.794, 2.98971], "world": [72.78371, 3.24187], "sport": [76.02558, 2.99258], "science": [79.01817, 3.32421], "culture": [82.34238, 3.1525], "design": [85.49487, 3.16171], "wellness": [88.65658, 3.40325], "politics": [92.05983, 3.32571], "education": [95.38554, 3.06937], "games": [98.45492, 2.91138], "none": [101.36629, 2.81992]}, "River-Slower": {"Gentle": [0.0, 4.71329], "calendar": [4.71329, 3.28737], "weather": [8.00067, 5.31804], "gmail": [13.31871, 3.766], "messages": [17.08471, 4.00512], "reminders": [21.08983, 3.5275], "canvas": [24.61733, 4.23746], "whatsapp": [28.85479, 4.36358], "sleep": [33.21838, 3.76383], "exercise": [36.98221, 3.76121], "cycle": [40.74342, 3.76542], "news": [44.50883, 4.00604], "spotify": [48.51488, 3.4035], "slack": [51.91837, 4.00592], "outlook": [55.92429, 3.7685], "mail": [59.69279, 3.40633], "discord": [63.09913, 4.36408], "wechat": [67.46321, 3.52833], "telegram": [70.99154, 3.88488], "music": [74.87642, 4.00704], "googlenews": [78.88346, 3.64546], "Upbeat": [82.52892, 4.23929], "Direct": [86.76821, 3.17075], "x": [89.93896, 4.48508], "tech": [94.42404, 4.96679], "business": [99.39083, 4.25046], "world": [103.64129, 4.61333], "sport": [108.25463, 4.25375], "science": [112.50838, 4.73], "culture": [117.23838, 4.49575], "design": [121.73413, 4.49496], "wellness": [126.22908, 4.84579], "politics": [131.07487, 4.72629], "education": [135.80117, 4.37087], "games": [140.17204, 4.1335], "none": [144.30554, 4.01446]}, "River": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 2.67], "x": [75.71, 3.78], "tech": [79.49, 4.18], "business": [83.67, 3.58], "world": [87.25, 3.88], "sport": [91.13, 3.58], "science": [94.71, 3.98], "culture": [98.69, 3.78], "design": [102.47, 3.78], "wellness": [106.25, 4.08], "politics": [110.33, 3.98], "education": [114.31, 3.68], "games": [117.99, 3.48], "none": [121.47, 3.38]}, "Sunny-Faster": {"Gentle": [0.0, 3.30812], "calendar": [3.30812, 2.30654], "weather": [5.61467, 3.72675], "gmail": [9.34142, 2.64317], "messages": [11.98458, 2.80679], "reminders": [14.79138, 2.46842], "canvas": [17.25979, 2.97388], "whatsapp": [20.23367, 3.06121], "sleep": [23.29488, 2.639], "exercise": [25.93388, 2.64508], "cycle": [28.57896, 2.64], "news": [31.21896, 2.81183], "spotify": [34.03079, 2.39812], "slack": [36.42892, 2.80804], "outlook": [39.23696, 2.64033], "mail": [41.87729, 2.39708], "discord": [44.27437, 3.06267], "wechat": [47.33704, 2.48779], "telegram": [49.82483, 2.72175], "music": [52.54658, 2.81221], "googlenews": [55.35879, 2.555], "Upbeat": [57.91379, 2.98183], "Direct": [60.89563, 0.96725], "x": [61.86288, 3.16063], "tech": [65.0235, 3.48892], "business": [68.51242, 2.99133], "world": [71.50375, 3.23654], "sport": [74.74029, 2.98196], "science": [77.72225, 3.32233], "culture": [81.04458, 3.1595], "design": [84.20408, 3.15263], "wellness": [87.35671, 3.4105], "politics": [90.76721, 3.32442], "education": [94.09162, 3.07621], "games": [97.16783, 2.90996], "none": [100.07779, 2.82217]}, "Sunny-Slower": {"Gentle": [0.0, 4.71279], "calendar": [4.71279, 3.28342], "weather": [7.99621, 5.31296], "gmail": [13.30917, 3.76575], "messages": [17.07492, 4.00233], "reminders": [21.07725, 3.52562], "canvas": [24.60288, 4.24162], "whatsapp": [28.8445, 4.35987], "sleep": [33.20437, 3.76492], "exercise": [36.96929, 3.76142], "cycle": [40.73071, 3.76454], "news": [44.49525, 3.99958], "spotify": [48.49483, 3.40854], "slack": [51.90337, 4.00183], "outlook": [55.90521, 3.76458], "mail": [59.66979, 3.40862], "discord": [63.07842, 4.35775], "wechat": [67.43617, 3.51704], "telegram": [70.95321, 3.88313], "music": [74.83633, 4.005], "googlenews": [78.84133, 3.64383], "Upbeat": [82.48517, 4.23842], "Direct": [86.72358, 1.37496], "x": [88.09854, 4.48867], "tech": [92.58721, 4.96312], "business": [97.55033, 4.25467], "world": [101.805, 4.61212], "sport": [106.41712, 4.25213], "science": [110.66925, 4.73004], "culture": [115.39929, 4.48908], "design": [119.88837, 4.48671], "wellness": [124.37508, 4.84063], "politics": [129.21571, 4.72567], "education": [133.94137, 4.36542], "games": [138.30679, 4.13125], "none": [142.43804, 4.00958]}, "Sunny": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 1.16], "x": [74.2, 3.78], "tech": [77.98, 4.18], "business": [82.16, 3.58], "world": [85.74, 3.88], "sport": [89.62, 3.58], "science": [93.2, 3.98], "culture": [97.18, 3.78], "design": [100.96, 3.78], "wellness": [104.74, 4.08], "politics": [108.82, 3.98], "education": [112.8, 3.68], "games": [116.48, 3.48], "none": [119.96, 3.38]}, "Willow-Faster": {"Gentle": [0.0, 3.31683], "calendar": [3.31683, 2.10983], "weather": [5.42667, 3.73179], "gmail": [9.15846, 2.64838], "messages": [11.80683, 2.80608], "reminders": [14.61292, 2.47325], "canvas": [17.08617, 2.979], "whatsapp": [20.06517, 3.06571], "sleep": [23.13087, 2.64521], "exercise": [25.77608, 2.64854], "cycle": [28.42462, 2.65154], "news": [31.07617, 2.81621], "spotify": [33.89238, 2.39821], "slack": [36.29058, 2.81267], "outlook": [39.10325, 2.64379], "mail": [41.74704, 2.39679], "discord": [44.14383, 3.06612], "wechat": [47.20996, 2.47542], "telegram": [49.68538, 2.72904], "music": [52.41442, 2.8095], "googlenews": [55.22392, 2.56625], "Upbeat": [57.79017, 2.982], "Direct": [60.77217, 0.97188], "x": [61.74404, 3.1565], "tech": [64.90054, 3.48787], "business": [68.38842, 2.97783], "world": [71.36625, 3.24067], "sport": [74.60692, 2.98775], "science": [77.59467, 3.32525], "culture": [80.91992, 3.15429], "design": [84.07421, 3.15862], "wellness": [87.23283, 3.40371], "politics": [90.63654, 3.32054], "education": [93.95708, 3.0655], "games": [97.02258, 2.90175], "none": [99.92433, 2.821]}, "Willow-Slower": {"Gentle": [0.0, 4.7115], "calendar": [4.7115, 2.99742], "weather": [7.70892, 5.30804], "gmail": [13.01696, 3.7605], "messages": [16.77746, 4.00121], "reminders": [20.77867, 3.52808], "canvas": [24.30675, 4.24246], "whatsapp": [28.54921, 4.35933], "sleep": [32.90854, 3.76533], "exercise": [36.67388, 3.76125], "cycle": [40.43512, 3.76417], "news": [44.19929, 3.99729], "spotify": [48.19658, 3.40592], "slack": [51.6025, 3.99654], "outlook": [55.59904, 3.76471], "mail": [59.36375, 3.40654], "discord": [62.77029, 4.36008], "wechat": [67.13038, 3.52496], "telegram": [70.65533, 3.88129], "music": [74.53663, 3.99737], "googlenews": [78.534, 3.63896], "Upbeat": [82.17296, 4.23854], "Direct": [86.4115, 1.36629], "x": [87.77779, 4.48908], "tech": [92.26687, 4.966], "business": [97.23288, 4.25087], "world": [101.48375, 4.61163], "sport": [106.09538, 4.24913], "science": [110.3445, 4.72713], "culture": [115.07162, 4.49008], "design": [119.56171, 4.48833], "wellness": [124.05004, 4.84175], "politics": [128.89179, 4.727], "education": [133.61879, 4.37146], "games": [137.99025, 4.13108], "none": [142.12133, 4.01258]}, "Willow": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.53], "weather": [6.5, 4.47], "gmail": [10.97, 3.17], "messages": [14.14, 3.37], "reminders": [17.51, 2.97], "canvas": [20.48, 3.57], "whatsapp": [24.05, 3.67], "sleep": [27.72, 3.17], "exercise": [30.89, 3.17], "cycle": [34.06, 3.17], "news": [37.23, 3.37], "spotify": [40.6, 2.87], "slack": [43.47, 3.37], "outlook": [46.84, 3.17], "mail": [50.01, 2.87], "discord": [52.88, 3.67], "wechat": [56.55, 2.97], "telegram": [59.52, 3.27], "music": [62.79, 3.37], "googlenews": [66.16, 3.07], "Upbeat": [69.23, 3.57], "Direct": [72.8, 1.16], "x": [73.96, 3.78], "tech": [77.74, 4.18], "business": [81.92, 3.58], "world": [85.5, 3.88], "sport": [89.38, 3.58], "science": [92.96, 3.98], "culture": [96.94, 3.78], "design": [100.72, 3.78], "wellness": [104.5, 4.08], "politics": [108.58, 3.98], "education": [112.56, 3.68], "games": [116.24, 3.48], "none": [119.72, 3.38]}}, tracks = {"River-Faster": "audio/River-Faster.mp3?v=2", "River-Slower": "audio/River-Slower.mp3?v=2", "River": "audio/River.mp3?v=2", "Sunny-Faster": "audio/Sunny-Faster.mp3?v=2", "Sunny-Slower": "audio/Sunny-Slower.mp3?v=2", "Sunny": "audio/Sunny.mp3?v=2", "Willow-Faster": "audio/Willow-Faster.mp3?v=2", "Willow-Slower": "audio/Willow-Slower.mp3?v=2", "Willow": "audio/Willow.mp3?v=2"};
     const symbols = {
+  calendar:'<rect x="3.2" y="4.6" width="17.6" height="16.6" rx="3.5"/><path d="M7.7 2.4v4.2m8.6-4.2v4.2M3.5 9.5h17M7.9 13.5H8m4 0h.1m4 0h.1m-8.3 3.7H8m4 0h.1"/>',
   airpods: '<path d="M7.5 3c-3 0-5.5 1.7-5.5 4s1.4 3.6 3.7 3.8v8.5a1.6 1.6 0 0 0 3.2 0V10c.8-.7 1.2-1.8 1.2-3.3C10.1 4.2 9.2 3 7.5 3Zm9 0C19.5 3 22 4.7 22 7s-1.4 3.6-3.7 3.8v8.5a1.6 1.6 0 0 1-3.2 0V10c-.8-.7-1.2-1.8-1.2-3.3 0-2.5.9-3.7 2.6-3.7Z" stroke-width="1.55"/><path d="M7 6v1.5M17 6v1.5"/>',
   search:'<circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/>',
   tasks:'<path d="m2.5 5 1.7 1.8 3.1-3.4M11 5.4h10M11 12h10m-10 6.6h10M2.5 11.5l1.7 1.8 3.1-3.4M2.5 18l1.7 1.8 3.1-3.4"/>',
@@ -745,8 +782,7 @@ function startInterests(app,button){
   openModal('interests',button);
 }
 function interestsBody(){
-  return `<p class="sheet-caption">Pick topics or add keywords. Leave both empty for top stories.</p>
-    <div class="searchbox">${icon('search',20)}
+  return `<div class="searchbox">${icon('search',20)}
       <input id="query" type="search" maxlength="60" aria-label="Search topics or add a keyword" placeholder="Search topics or add a keyword" autocomplete="off" enterkeyhint="done">
       <button class="clear-query" data-action="clearQuery" aria-label="Clear search" hidden>${icon('cross',17)}</button>
     </div>
@@ -770,11 +806,10 @@ function drawFilters(){
     ${icon(exists?'check':'plus',18)}<span>${exists?'Following':'Add keyword'} “${safe(raw)}”</span></button>`:'';
   $('#matches').innerHTML=add+
     `<h3>Topics</h3>${topics?`<div class="tag-list" role="group" aria-label="News topics">${topics}</div>`:
-      '<p class="filter-note">No matching topics. You can still add this as a keyword.</p>'}`;
+      '<p class="filter-note">No matching topics.</p>'}`;
   const words=draft.keywords.map((keyword,i)=>
     `<button class="interest keyword" data-remove="${i}" aria-label="Remove keyword ${safe(keyword)}"><span>${safe(keyword)}</span>${icon('cross',14)}</button>`).join('');
-  $('#keywords').innerHTML=`<h3>Keywords</h3>${words?`<div class="tag-list">${words}</div>`:
-    '<p class="filter-note">Try a name, a place or a phrase like “AI”.</p>'}`;
+  $('#keywords').innerHTML=words?`<h3>Keywords</h3><div class="tag-list">${words}</div>`:'';
 }
 function changeFilter(button){
   const d=button.dataset;
@@ -891,6 +926,123 @@ function markSentence(){
   }
 }
 
+    // Use local calendar dates, including across daylight-saving changes.
+let calendarDate;
+const padDate=n=>String(n).padStart(2,'0');
+const dayKey=d=>[d.getFullYear(),padDate(d.getMonth()+1),padDate(d.getDate())].join('-');
+const monthName=d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+const dateLabel=d=>d.toLocaleDateString('en-US',{month:'long',weekday:'long',day:'numeric',year:'numeric'});
+const storageDay=d=>'daybreak.transcript.'+dayKey(d);
+function saveDailyText(){
+  const paragraphs=playlist().map(entry=>entry.text);
+  try{localStorage.setItem(storageDay(new Date()),JSON.stringify(paragraphs));}catch{}
+  return paragraphs;
+}
+function readDay(d){
+  if(dayKey(d)===dayKey(new Date()))return saveDailyText();
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageDay(d)));
+    if(Array.isArray(saved)&&saved.length&&saved.every(s=>typeof s==='string'))return saved;
+  }catch{}
+  return null;
+}
+
+// Text-only examples for dates with no saved podcast.
+function sampleDay(d){
+  const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+  const pick=options=>options[Math.abs(day)%options.length];
+  const date=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const plan=[ 'You’re meeting Maya for brunch at eleven. She got a table out on the patio.',
+    'Your first class starts at ten. The afternoon is free for your studio project.',
+    'The design team moved your check-in to eleven thirty. Sam sent a link to the new slides.',
+    'Your study group booked a room on the second floor of the library for four.',
+    'Your instructor moved office hours online. The link is in the class announcement.',
+    'The photography club is meeting at the gallery at six. Admission is free tonight.',
+    'You’re meeting Alex at the farmers’ market. The north entrance is closed today.' ];
+  return [`Good morning. It’s ${date}.`,
+    pick(['It’s clear this morning, with a little rain on the way after lunch.',
+      'It’s a cool morning. It should warm up by noon.',
+      'It’s cloudy now, but the sun should be out in time for lunch.',
+      'Expect a breeze on the way home. You might want a light jacket.',
+      'The rain has passed. It should stay dry for the rest of the day.']),
+    plan[d.getDay()],
+    pick(['One reminder before you head out. Your library books are due today.',
+      'Alex sent the photos from last weekend. They’re in your shared album.',
+      'The new bike path along the river is open again.',
+      'You have a package ready for pickup at the front desk.',
+      'Maya asked if you can bring the sketchbook she left with you.',
+      'Your favorite café is staying open an hour later this week.',
+      'The downtown bus stop has moved one block east.',
+      'Your weekly playlist is ready for the ride home.'])];
+}
+function calendarGrid(){
+  const year=calendarDate.getFullYear(), month=calendarDate.getMonth();
+  const first=new Date(year,month,1).getDay();
+  const days=new Date(year,month+1,0).getDate();
+  const today=dayKey(new Date());
+  const weekdays=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const buttons=Array.from({length:days},(_,i)=>{
+    const d=new Date(year,month,i+1);
+    const current=dayKey(d)===today;
+    return `<button data-date="${i+1}" aria-label="${dateLabel(d)}" ${current?'aria-current="date"':''}
+      ${i===0?`style="grid-column-start:${first+1}"`:''}><span>${i+1}</span></button>`;
+  });
+  return `<div class="month-grid" role="group" aria-label="${monthName(calendarDate)}">
+    ${weekdays.map(w=>`<span aria-hidden="true">${w}</span>`).join('')}${buttons.join('')}
+  </div>`;
+}
+function drawCalendarSheet(){
+  const reading=modal==='episode';
+  const unit=reading?'day':'month';
+  const arrow=(delta,label)=>`<button class="date-arrow" data-shift="${delta}" aria-label="${label} ${unit}">${icon(delta<0?'left':'right',18)}</button>`;
+  const title=reading?calendarDate.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}):monthName(calendarDate);
+  const top=reading?`<button class="month-back" data-action="month">${icon('left',15)}${monthName(calendarDate)}</button>`:
+    `<h2 id="sheet-title" tabindex="-1">Podcasts</h2>`;
+  let body;
+  if(reading){
+    const saved=readDay(calendarDate);
+    const text=saved||sampleDay(calendarDate);
+    body=`<div class="episode-copy" tabindex="0" role="region" aria-label="Podcast transcript">
+        <h3>Transcript${saved?'':'<span>Sample</span>'}</h3>
+        ${text.map(p=>`<p>${safe(p)}</p>`).join('')}
+      </div>`;
+  }else body=calendarGrid();
+  sheet.innerHTML=`<div class="sheet-header">${top}
+      <button data-action="close" class="close" aria-label="Close">${icon('cross',21)}</button>
+    </div>
+    <div class="date-nav">
+      <h${reading?'2 id="sheet-title" tabindex="-1"':'3'} aria-live="polite">${title}</h${reading?'2':'3'}>
+      ${!reading&&monthName(calendarDate)!==monthName(new Date())?'<button data-action="today">Today</button>':''}
+      ${arrow(-1,'Previous')}${arrow(1,'Next')}
+    </div>${body}`;
+  sheet.scrollTop=0;
+}
+function navigateCalendar(button){
+  const {action,date,shift}=button.dataset;
+  if(action==='calendar'){
+    calendarDate=new Date();
+    saveDailyText();
+    return openModal('calendar',button);
+  }
+  let focus='#sheet-title';
+  if(action==='month'){
+    modal='calendar';
+    focus=`[data-date="${calendarDate.getDate()}"]`;
+  }else if(action==='today'){
+    calendarDate=new Date();
+    focus='[aria-current=date]';
+  }else if(date){
+    calendarDate.setDate(Number(date));
+    modal='episode';
+  }else if(shift){
+    if(modal==='calendar')calendarDate.setMonth(calendarDate.getMonth()+Number(shift),1);
+    else calendarDate.setDate(calendarDate.getDate()+Number(shift));
+    focus=`[data-shift="${shift}"]`;
+  }
+  showModal();
+  $(focus,sheet).focus({preventScroll:true});
+}
+
     const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
 const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -935,8 +1087,8 @@ const photo = id => `<img src="${artwork[id]}" alt="" draggable="false">`;
 const textButton = (id,content) => `<button class="text-button" data-action="${id}">${content}</button>`;
 const primary = (id,label,arrow=true,disabled=false) => `<button data-action="${id}" class="primary" ${disabled?'disabled':''}>${label}${arrow?icon('forward',22):''}</button>`;
 const mins = n => `${n} ${n===1?'minute':'minutes'}`;
-function intro(title, body) {
-  return `<div class="intro">${illustration(step)}<h1 tabindex="-1">${title}</h1><p>${body}</p></div>`;
+function intro(title) {
+  return `<div class="intro">${illustration(step)}<h1 tabindex="-1">${title}</h1></div>`;
 }
 function brand() {
   return `<div class="brand">${icon('voice',23)}Daybreak</div>`;
@@ -962,7 +1114,7 @@ function tiles(ids, selected){
 }
 function selectedApps(){return mainApps.concat(extraApps.filter(id=>state.apps.includes(id)))}
 function appPage(){
-  return intro('What’s in your brief?', 'Choose which notifications AI should summarize each morning.')+
+  return intro('What’s in your brief?')+
     `<div role="group" aria-label="Apps" class="app-grid">${tiles(selectedApps(),state.apps)}</div>
      <div class="tool-row">
        <span id="count" role="status">${state.apps.includes('health')?state.apps.length+' selected':countLabel()}</span>
@@ -993,14 +1145,14 @@ function stepper(field, max){
 }
 function durationPage(){
   const active = state.length==='limit';
-  return intro('How long should it be?', 'I’ll cover the essentials first, even on busy mornings.')+
+  return intro('How long should your podcast be?')+
     `<div class="stack" role="radiogroup" aria-label="Brief length">
-      <div class="limit-card ${active?'active':''}">${choice('length','limit','clock','Set a time limit',active?'':'Choose a maximum length')}
+      <div class="limit-card ${active?'active':''}">${choice('length','limit','clock','Set a time limit')}
        ${active?`<div class="adjust">${stepper('minutes',60)}
          <div class="range"><div class="track" style="--percent:${100*(state.minutes-1)/59}%"><input type="range" aria-label="Maximum number of minutes" min="1" max="60" value="${state.minutes}"></div>
           <div class="ends"><span>1 min</span><span>60 min</span></div></div></div>`:''}
       </div>
-      ${choice('length','any','infinity','As long as it takes','Let the day’s updates set the length')}
+      ${choice('length','any','infinity','As long as it takes')}
     </div>`;
 }
 function placeLabel(){
@@ -1012,17 +1164,17 @@ function timingLabel(){
 }
 function timingPage(){
   const later = state.start==='later', loc = state.start==='location';
-  return intro('When should I play?', 'Choose a moment that fits your morning routine.')+
+  return intro('When should I play?')+
     `<div class="stack" role="radiogroup" aria-label="Playback trigger">
-       ${choice('start','alarm','alarm','After my alarm','As soon as I turn it off')}
+       ${choice('start','alarm','alarm','When I turn off my alarm')}
        <div class="option-card ${later?'active':''}">
-          ${choice('start','later','clock','A little later',later?'Set a delay after waking up':mins(state.delay)+' after I wake up')}
+          ${choice('start','later','clock',later?'Delay after waking up':mins(state.delay)+' after I wake up')}
           ${later?stepper('delay',180):''}
        </div>
-       ${choice('start','manual','hand','When I press play','I’ll start the brief myself')}
-       ${choice('start','airpods','airpods','When I put in my AirPods','Play as soon as they’re in my ears')}
+       ${choice('start','manual','hand','When I press play')}
+       ${choice('start','airpods','airpods','When I put in my AirPods')}
        <div class="option-card ${loc?'active':''}">
-          ${choice('start','location','location','At a place or in transit',loc?placeLabel():'When I arrive or head out')}
+          ${choice('start','location','location','At a place or in transit',loc?placeLabel():'')}
           ${loc?`<div class="link-edit">${textButton('place','Change trigger '+icon('right',16))}</div>`:''}
        </div>
      </div>`;
@@ -1031,7 +1183,7 @@ function voicePage(){
   const profiles = Object.entries(voices).map(([name,{bars}])=>radio('voice',name,name,
     `${tick}<span class="voice-sample" aria-hidden="true">${bars.map(h=>`<i style="height:${h}px"></i>`).join('')}</span><span>${name}</span>`,'voice-choice')).join('');
   const toneButtons = Object.keys(tones).map(name=>radio('tone',name,name,name,'chip')).join('');
-  return intro('How should I sound?', 'Pick a voice and tone, then try them together.')+
+  return intro('How should I sound?')+
     `<h2 class="field-label">Voice</h2><div class="voice-grid" role="radiogroup" aria-label="Voice">${profiles}</div>
      <h2 class="field-label">Tone</h2><div class="chip-list" role="radiogroup" aria-label="Tone">${toneButtons}</div>
      <button data-action="listen" class="listen">${listenLabel(false)}</button>
@@ -1039,7 +1191,9 @@ function voicePage(){
 }
 let orb;
 function playerPage(){
+  saveDailyText();
   return `<h1 class="sr" tabindex="-1">Your morning brief</h1>
+    <button class="orb-calendar" data-action="calendar" aria-label="Podcast calendar" aria-haspopup="dialog" title="Podcast calendar">${icon('calendar',25)}</button>
     <button class="orb" data-action="orb" aria-label="Play morning brief" title="Play morning brief" data-playback="idle">
       <canvas aria-hidden="true"></canvas><span class="orb-mark" aria-hidden="true"></span>
       <span class="orb-key" aria-hidden="true">${icon('play',24)}${icon('pause',24)}${icon('stop',24)}</span>
@@ -1064,7 +1218,7 @@ function settingsBody(){
        </div>
       </div>
      </div>
-     <p class="settings-note">Tap the orb to play or pause your sample brief. ${stored?'Your choices are saved on this device.':'Your choices only last for this session.'}</p>
+     ${stored?'':'<p class="settings-note">Your choices only last for this session.</p>'}
      ${textButton('restart','Review setup')}`;
 }
 function showSettings(){
@@ -1117,6 +1271,7 @@ function updateApps(){
 }
 function savePreferences(){
   try {localStorage.setItem(key, JSON.stringify(state));stored=true;} catch {stored=false;}
+  if(step===4)saveDailyText();
 }
 function finish(){
   if(state.start!=='location')Object.assign(state,{place:'',trigger:'place',transit:'Any travel'});
@@ -1141,6 +1296,7 @@ function openModal(kind,button){
 function showModal(){
   const labels = {settings:'Settings',more:'More apps',health:'Health updates',place:'Where should I play?'};
   sheet.dataset.kind=modal;
+  if(modal==='calendar'||modal==='episode')return drawCalendarSheet();
   if(modal==='interests')labels.interests=photo(draft.app)+names[draft.app]+' interests';
   const header=`<div class="sheet-header"><h2 id="sheet-title" tabindex="-1">${labels[modal]}</h2>
     <button data-action="close" class="close" aria-label="Close">${icon('cross',21)}</button></div>`;
@@ -1148,11 +1304,9 @@ function showModal(){
   if(modal==='settings')body=settingsBody();
   else if (modal==='interests')body=interestsBody();
   else if (modal==='more') {
-    body=`<p class="sheet-caption">Add other inboxes, chats and updates to your brief.</p>
-      <div class="app-grid" role="group" aria-label="Additional apps">${tiles(extraApps,draft)}</div>`+primary('apply','Done',false);
+    body=`<div class="app-grid" role="group" aria-label="Additional apps">${tiles(extraApps,draft)}</div>`+primary('apply','Done',false);
   } else if (modal==='health') {
-    body=`<p class="sheet-caption">Choose which Health updates you’d like to hear out loud.</p>
-     <div class="stack" role="group" aria-label="Health topics">
+    body=`<div class="stack" role="group" aria-label="Health topics">
       ${Object.entries(topics).map(([id,[symbol,label]])=>`<button class="topic" data-topic="${id}" role="checkbox" aria-checked="${draft.includes(id)}">
         <span class="round">${icon(symbol)}</span><span class="copy"><strong>${label}</strong></span>${tick}</button>`).join('')}
      </div>`+primary('apply',state.apps.includes('health')?'Save topics':'Add Health',false,!draft.length);
@@ -1409,6 +1563,7 @@ async function playSample(){
 }
 function press(button){
   const d=button.dataset;
+  if(d.action==='calendar'||d.date||d.shift||d.action==='month'||d.action==='today')return navigateCalendar(button);
   if(d.detail)return toggleDetails(button);
   if(d.task){
     if(completed.has(d.task))completed.delete(d.task);
@@ -1507,9 +1662,14 @@ document.addEventListener('keydown',e=>{
   if(step===4&&!modal&&e.code==='Space'&&!t.closest('button')){
     e.preventDefault();if(!e.repeat)toggleOrb();return;
   }
-  if(modal && e.key==='Escape'){e.preventDefault();closeModal();return;}
+  if(modal && e.key==='Escape'){
+    e.preventDefault();
+    if(modal==='episode')navigateCalendar($('[data-action=month]'));
+    else closeModal();
+    return;
+  }
   if(modal && e.key==='Tab'){
-    const options=$$('button:not(:disabled):not([tabindex="-1"]), input, summary',sheet).filter(el=>!el.hidden);
+    const options=$$('button:not(:disabled):not([tabindex="-1"]), input, .episode-copy',sheet).filter(el=>!el.hidden);
     const first=options[0], last=options.at(-1);
     if(e.shiftKey && (t===first||t.id==='sheet-title')){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&t===last){e.preventDefault();first.focus();}

@@ -166,7 +166,6 @@ h1,h2,h3,p{margin:0}
 .brand{gap:7px;font-weight:685;font-size:1.0625rem;letter-spacing:-.048em}
 .brand img{width:26px;height:26px}
 #page.welcome{min-height:100%;display:grid;place-items:center;text-align:center;padding-block:32px 12px}
-.welcome-copy img{width:clamp(90px,28cqw,118px);height:auto;display:block;margin:0 auto clamp(26px,4cqh,38px)}
 .welcome-copy h1{font-size:clamp(1.85rem,9.3cqw,2.4rem);line-height:1.14;letter-spacing:-.055em;font-weight:670}
 .welcome-copy p{margin:14px auto 0;max-width:17em;line-height:1.45;color:var(--muted);font-size:clamp(1rem,4.45cqw,1.12rem);letter-spacing:-.022em;text-wrap:balance}
 .brand{transition:opacity .19s ease,transform .3s ease}
@@ -1690,9 +1689,9 @@ function intro(title) {
 }
 const radioMark=`<img src="${$('link[rel=icon]').href}" alt="" draggable="false">`;
 function welcomePage(){
-  return `<div class="welcome-copy">${radioMark}
+  return `<div class="welcome-copy">
     <h1 tabindex="-1">Raydios are back.</h1>
-    <p>The AI morning show built from your notifications.</p></div>`;
+    <p>Press play on your day.</p></div>`;
 }
 function brand() {
   return `<div class="brand">${radioMark}Raydio</div>`;

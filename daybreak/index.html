@@ -491,6 +491,73 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
  [aria-checked=true]{outline:2px solid Highlight}
  .tick svg{stroke:ButtonText}
 }
+
+#sheet:is([data-kind=settings],[data-kind=blocked],[data-kind=sources],[data-kind=sourceTopics]){
+  --edge-in:clamp(14px,4.9cqw,23px);
+  background:#fff;
+  padding:0 var(--edge-in) calc(23px + env(safe-area-inset-bottom));
+  scroll-padding-top:83px;
+}
+#sheet:is([data-kind=settings],[data-kind=blocked],[data-kind=sources],[data-kind=sourceTopics])::before{display:none}
+.prefs-head{display:flex;align-items:center;position:sticky;z-index:3;top:0;padding:23px 3px 10px;gap:8px;background:white}
+.prefs-head::before{content:"";height:5px;width:40px;border-radius:5px;background:var(--sand);position:absolute;top:11px;left:50%;transform:translateX(-50%)}
+.prefs-head h2{font-size:1.43rem;letter-spacing:-.045em;font-weight:640;flex:1}
+.prefs-done,.prefs-back,.topic-edit{min-height:44px;color:#566742;letter-spacing:-.02em;font-size:.95rem;font-weight:585}
+.prefs-done{min-width:48px}
+.prefs-back{width:35px;margin-left:-8px}
+.prefs-content{display:grid;gap:14px}
+.pref-group{min-width:0;border-radius:21px;border:1px solid #eaeae6;padding-inline:15px}
+.pref-row,.speed-row label{display:flex;align-items:center;gap:11px;font-size:.94rem;letter-spacing:-.022em;font-weight:520;width:100%;text-align:left}
+.pref-row{min-height:53px}
+.pref-row+.pref-row,.speed-row{border-top:1px solid var(--line)}
+.pref-row>svg:first-child,.speed-row svg{color:#788961;stroke-width:1.85}
+.pref-row>span{flex:1}
+.pref-row small,.pref-row select,.pref-row>svg:last-child{font-size:.88rem;color:var(--muted);letter-spacing:-.016em;font-weight:445}
+.pref-row>svg:last-child{margin-left:-5px}
+.pref-row select{cursor:pointer;max-width:58%;border:0;appearance:none;-webkit-appearance:none;background:transparent;text-align:right;text-align-last:right;min-height:46px;min-width:80px;padding-right:19px;margin-right:-25px;font-family:inherit;z-index:1}
+.pref-row select+svg{pointer-events:none}
+.pref-row select{padding-right:26px}
+.pref-row img{width:28px;border-radius:24%;box-shadow:0 0 0 .5px #0001}
+.speed-row{padding:13px 0 12px}
+.speed-row output{margin-left:auto;font-variant-numeric:tabular-nums;color:#5d7046;font-weight:610}
+.speed-row .track{margin-top:3px}
+.speed-row .ends{font-size:.765rem;margin-top:-2px}
+.speed-row .track::before{background:var(--line)}
+.switch{position:relative;width:45px;height:45px;flex:none;border-radius:20px}
+.switch:before,.switch:after{content:"";position:absolute;top:9px;left:0;width:45px;height:27px;border-radius:20px;background:#dedfda;transition:background var(--swift),transform var(--swift)}
+.switch:after{left:3px;top:12px;width:21px;height:21px;background:white;box-shadow:0 1px 3px #28282824}
+.switch[aria-checked=true]:before{background:var(--sage)}
+.switch[aria-checked=true]:after{transform:translateX(18px)}
+.switch:disabled{opacity:.55}
+.pref-indent,.count-row{padding-left:31px}
+.count-row,.pref-indent{font-size:.88rem;color:var(--muted);min-height:47px}
+.pref-count{display:flex;align-items:center;gap:3px;font-size:.81rem;color:var(--ink);font-weight:470}
+.pref-count button{width:33px;height:33px;border-radius:50%;background:var(--cream)}
+.pref-count button:disabled{opacity:.46}
+.pref-count input{appearance:textfield;-moz-appearance:textfield;width:2.2em;font-size:1rem;text-align:right;margin-left:1px}
+.pref-count button:last-child{margin-left:6px}
+.pref-count input::-webkit-inner-spin-button,.pref-count input::-webkit-outer-spin-button{-webkit-appearance:none}
+.place-row input,#block-form input{width:0;min-width:0;flex:1;font-size:1rem;letter-spacing:-.02em;min-height:44px;font-weight:430}
+#sheet .place-row button.text-button{margin:0}
+.topic-edit{font-size:.82rem;font-weight:500;display:flex;gap:3px;align-items:center}
+.pref-caption{font-size:.9rem;font-weight:560;margin-left:3px}
+#block-form{display:flex;align-items:center;border-radius:16px;background:#f6f6f4;padding:5px 7px 5px 14px;gap:4px}
+#block-form button{background:var(--sage);color:white;border-radius:50%;width:37px;height:37px}
+#block-form button:disabled{opacity:.48}
+#block-form:focus-within{box-shadow:inset 0 0 0 1px var(--sage)}
+#block-form input{outline:none}
+.muted-tags:empty{display:none}
+.muted-tags{margin-bottom:4px}
+#sheet .prefs-content>.text-button{margin:0 auto;color:var(--muted);font-weight:500}
+.spoken h3{margin:20px 0 10px;color:#61734e;font-size:.85rem}
+@container(max-width:360px){
+ .prefs-head h2{font-size:1.2rem}
+ .pref-group{padding-inline:12px}
+ .pref-row,.speed-row label{gap:8px;font-size:.875rem}
+ .pref-row select,.pref-row small{font-size:.82rem}
+ .count-row{padding-left:0}
+ .topic-edit{font-size:.73rem}
+}
 </style>
 </head>
 <body>
@@ -552,8 +619,10 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
   "education": "The university announced a new scholarship for students.",
   "games": "The gaming expo starts this weekend.",
   "none": "No new stories match your interests this morning."
-}, cues = {"River-Faster": {"Gentle": [0.0, 3.32108], "calendar": [3.32108, 2.30879], "weather": [5.62988, 3.72475], "gmail": [9.35463, 2.64412], "messages": [11.99875, 2.81392], "reminders": [14.81267, 2.47204], "canvas": [17.28471, 2.98533], "whatsapp": [20.27004, 3.05879], "sleep": [23.32883, 2.63658], "exercise": [25.96542, 2.64729], "cycle": [28.61271, 2.64262], "news": [31.25533, 2.81229], "spotify": [34.06762, 2.39904], "slack": [36.46667, 2.81154], "outlook": [39.27821, 2.64425], "mail": [41.92246, 2.38567], "discord": [44.30812, 3.05875], "wechat": [47.36688, 2.47987], "telegram": [49.84675, 2.72779], "music": [52.57454, 2.8105], "googlenews": [55.38504, 2.55788], "Upbeat": [57.94292, 2.97808], "Direct": [60.921, 2.22996], "x": [63.15096, 3.15587], "tech": [66.30683, 3.48717], "business": [69.794, 2.98971], "world": [72.78371, 3.24187], "sport": [76.02558, 2.99258], "science": [79.01817, 3.32421], "culture": [82.34238, 3.1525], "design": [85.49487, 3.16171], "wellness": [88.65658, 3.40325], "politics": [92.05983, 3.32571], "education": [95.38554, 3.06937], "games": [98.45492, 2.91138], "none": [101.36629, 2.81992]}, "River-Slower": {"Gentle": [0.0, 4.71329], "calendar": [4.71329, 3.28737], "weather": [8.00067, 5.31804], "gmail": [13.31871, 3.766], "messages": [17.08471, 4.00512], "reminders": [21.08983, 3.5275], "canvas": [24.61733, 4.23746], "whatsapp": [28.85479, 4.36358], "sleep": [33.21838, 3.76383], "exercise": [36.98221, 3.76121], "cycle": [40.74342, 3.76542], "news": [44.50883, 4.00604], "spotify": [48.51488, 3.4035], "slack": [51.91837, 4.00592], "outlook": [55.92429, 3.7685], "mail": [59.69279, 3.40633], "discord": [63.09913, 4.36408], "wechat": [67.46321, 3.52833], "telegram": [70.99154, 3.88488], "music": [74.87642, 4.00704], "googlenews": [78.88346, 3.64546], "Upbeat": [82.52892, 4.23929], "Direct": [86.76821, 3.17075], "x": [89.93896, 4.48508], "tech": [94.42404, 4.96679], "business": [99.39083, 4.25046], "world": [103.64129, 4.61333], "sport": [108.25463, 4.25375], "science": [112.50838, 4.73], "culture": [117.23838, 4.49575], "design": [121.73413, 4.49496], "wellness": [126.22908, 4.84579], "politics": [131.07487, 4.72629], "education": [135.80117, 4.37087], "games": [140.17204, 4.1335], "none": [144.30554, 4.01446]}, "River": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 2.67], "x": [75.71, 3.78], "tech": [79.49, 4.18], "business": [83.67, 3.58], "world": [87.25, 3.88], "sport": [91.13, 3.58], "science": [94.71, 3.98], "culture": [98.69, 3.78], "design": [102.47, 3.78], "wellness": [106.25, 4.08], "politics": [110.33, 3.98], "education": [114.31, 3.68], "games": [117.99, 3.48], "none": [121.47, 3.38]}, "Sunny-Faster": {"Gentle": [0.0, 3.30812], "calendar": [3.30812, 2.30654], "weather": [5.61467, 3.72675], "gmail": [9.34142, 2.64317], "messages": [11.98458, 2.80679], "reminders": [14.79138, 2.46842], "canvas": [17.25979, 2.97388], "whatsapp": [20.23367, 3.06121], "sleep": [23.29488, 2.639], "exercise": [25.93388, 2.64508], "cycle": [28.57896, 2.64], "news": [31.21896, 2.81183], "spotify": [34.03079, 2.39812], "slack": [36.42892, 2.80804], "outlook": [39.23696, 2.64033], "mail": [41.87729, 2.39708], "discord": [44.27437, 3.06267], "wechat": [47.33704, 2.48779], "telegram": [49.82483, 2.72175], "music": [52.54658, 2.81221], "googlenews": [55.35879, 2.555], "Upbeat": [57.91379, 2.98183], "Direct": [60.89563, 0.96725], "x": [61.86288, 3.16063], "tech": [65.0235, 3.48892], "business": [68.51242, 2.99133], "world": [71.50375, 3.23654], "sport": [74.74029, 2.98196], "science": [77.72225, 3.32233], "culture": [81.04458, 3.1595], "design": [84.20408, 3.15263], "wellness": [87.35671, 3.4105], "politics": [90.76721, 3.32442], "education": [94.09162, 3.07621], "games": [97.16783, 2.90996], "none": [100.07779, 2.82217]}, "Sunny-Slower": {"Gentle": [0.0, 4.71279], "calendar": [4.71279, 3.28342], "weather": [7.99621, 5.31296], "gmail": [13.30917, 3.76575], "messages": [17.07492, 4.00233], "reminders": [21.07725, 3.52562], "canvas": [24.60288, 4.24162], "whatsapp": [28.8445, 4.35987], "sleep": [33.20437, 3.76492], "exercise": [36.96929, 3.76142], "cycle": [40.73071, 3.76454], "news": [44.49525, 3.99958], "spotify": [48.49483, 3.40854], "slack": [51.90337, 4.00183], "outlook": [55.90521, 3.76458], "mail": [59.66979, 3.40862], "discord": [63.07842, 4.35775], "wechat": [67.43617, 3.51704], "telegram": [70.95321, 3.88313], "music": [74.83633, 4.005], "googlenews": [78.84133, 3.64383], "Upbeat": [82.48517, 4.23842], "Direct": [86.72358, 1.37496], "x": [88.09854, 4.48867], "tech": [92.58721, 4.96312], "business": [97.55033, 4.25467], "world": [101.805, 4.61212], "sport": [106.41712, 4.25213], "science": [110.66925, 4.73004], "culture": [115.39929, 4.48908], "design": [119.88837, 4.48671], "wellness": [124.37508, 4.84063], "politics": [129.21571, 4.72567], "education": [133.94137, 4.36542], "games": [138.30679, 4.13125], "none": [142.43804, 4.00958]}, "Sunny": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 1.16], "x": [74.2, 3.78], "tech": [77.98, 4.18], "business": [82.16, 3.58], "world": [85.74, 3.88], "sport": [89.62, 3.58], "science": [93.2, 3.98], "culture": [97.18, 3.78], "design": [100.96, 3.78], "wellness": [104.74, 4.08], "politics": [108.82, 3.98], "education": [112.8, 3.68], "games": [116.48, 3.48], "none": [119.96, 3.38]}, "Willow-Faster": {"Gentle": [0.0, 3.31683], "calendar": [3.31683, 2.10983], "weather": [5.42667, 3.73179], "gmail": [9.15846, 2.64838], "messages": [11.80683, 2.80608], "reminders": [14.61292, 2.47325], "canvas": [17.08617, 2.979], "whatsapp": [20.06517, 3.06571], "sleep": [23.13087, 2.64521], "exercise": [25.77608, 2.64854], "cycle": [28.42462, 2.65154], "news": [31.07617, 2.81621], "spotify": [33.89238, 2.39821], "slack": [36.29058, 2.81267], "outlook": [39.10325, 2.64379], "mail": [41.74704, 2.39679], "discord": [44.14383, 3.06612], "wechat": [47.20996, 2.47542], "telegram": [49.68538, 2.72904], "music": [52.41442, 2.8095], "googlenews": [55.22392, 2.56625], "Upbeat": [57.79017, 2.982], "Direct": [60.77217, 0.97188], "x": [61.74404, 3.1565], "tech": [64.90054, 3.48787], "business": [68.38842, 2.97783], "world": [71.36625, 3.24067], "sport": [74.60692, 2.98775], "science": [77.59467, 3.32525], "culture": [80.91992, 3.15429], "design": [84.07421, 3.15862], "wellness": [87.23283, 3.40371], "politics": [90.63654, 3.32054], "education": [93.95708, 3.0655], "games": [97.02258, 2.90175], "none": [99.92433, 2.821]}, "Willow-Slower": {"Gentle": [0.0, 4.7115], "calendar": [4.7115, 2.99742], "weather": [7.70892, 5.30804], "gmail": [13.01696, 3.7605], "messages": [16.77746, 4.00121], "reminders": [20.77867, 3.52808], "canvas": [24.30675, 4.24246], "whatsapp": [28.54921, 4.35933], "sleep": [32.90854, 3.76533], "exercise": [36.67388, 3.76125], "cycle": [40.43512, 3.76417], "news": [44.19929, 3.99729], "spotify": [48.19658, 3.40592], "slack": [51.6025, 3.99654], "outlook": [55.59904, 3.76471], "mail": [59.36375, 3.40654], "discord": [62.77029, 4.36008], "wechat": [67.13038, 3.52496], "telegram": [70.65533, 3.88129], "music": [74.53663, 3.99737], "googlenews": [78.534, 3.63896], "Upbeat": [82.17296, 4.23854], "Direct": [86.4115, 1.36629], "x": [87.77779, 4.48908], "tech": [92.26687, 4.966], "business": [97.23288, 4.25087], "world": [101.48375, 4.61163], "sport": [106.09538, 4.24913], "science": [110.3445, 4.72713], "culture": [115.07162, 4.49008], "design": [119.56171, 4.48833], "wellness": [124.05004, 4.84175], "politics": [128.89179, 4.727], "education": [133.61879, 4.37146], "games": [137.99025, 4.13108], "none": [142.12133, 4.01258]}, "Willow": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.53], "weather": [6.5, 4.47], "gmail": [10.97, 3.17], "messages": [14.14, 3.37], "reminders": [17.51, 2.97], "canvas": [20.48, 3.57], "whatsapp": [24.05, 3.67], "sleep": [27.72, 3.17], "exercise": [30.89, 3.17], "cycle": [34.06, 3.17], "news": [37.23, 3.37], "spotify": [40.6, 2.87], "slack": [43.47, 3.37], "outlook": [46.84, 3.17], "mail": [50.01, 2.87], "discord": [52.88, 3.67], "wechat": [56.55, 2.97], "telegram": [59.52, 3.27], "music": [62.79, 3.37], "googlenews": [66.16, 3.07], "Upbeat": [69.23, 3.57], "Direct": [72.8, 1.16], "x": [73.96, 3.78], "tech": [77.74, 4.18], "business": [81.92, 3.58], "world": [85.5, 3.88], "sport": [89.38, 3.58], "science": [92.96, 3.98], "culture": [96.94, 3.78], "design": [100.72, 3.78], "wellness": [104.5, 4.08], "politics": [108.58, 3.98], "education": [112.56, 3.68], "games": [116.24, 3.48], "none": [119.72, 3.38]}}, tracks = {"River-Faster": "audio/River-Faster.mp3?v=2", "River-Slower": "audio/River-Slower.mp3?v=2", "River": "audio/River.mp3?v=2", "Sunny-Faster": "audio/Sunny-Faster.mp3?v=2", "Sunny-Slower": "audio/Sunny-Slower.mp3?v=2", "Sunny": "audio/Sunny.mp3?v=2", "Willow-Faster": "audio/Willow-Faster.mp3?v=2", "Willow-Slower": "audio/Willow-Slower.mp3?v=2", "Willow": "audio/Willow.mp3?v=2"};
+}, cues = {"River": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 2.67], "x": [75.71, 3.78], "tech": [79.49, 4.18], "business": [83.67, 3.58], "world": [87.25, 3.88], "sport": [91.13, 3.58], "science": [94.71, 3.98], "culture": [98.69, 3.78], "design": [102.47, 3.78], "wellness": [106.25, 4.08], "politics": [110.33, 3.98], "education": [114.31, 3.68], "games": [117.99, 3.48], "none": [121.47, 3.38]}, "Sunny": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.77], "weather": [6.74, 4.47], "gmail": [11.21, 3.17], "messages": [14.38, 3.37], "reminders": [17.75, 2.97], "canvas": [20.72, 3.57], "whatsapp": [24.29, 3.67], "sleep": [27.96, 3.17], "exercise": [31.13, 3.17], "cycle": [34.3, 3.17], "news": [37.47, 3.37], "spotify": [40.84, 2.87], "slack": [43.71, 3.37], "outlook": [47.08, 3.17], "mail": [50.25, 2.87], "discord": [53.12, 3.67], "wechat": [56.79, 2.97], "telegram": [59.76, 3.27], "music": [63.03, 3.37], "googlenews": [66.4, 3.07], "Upbeat": [69.47, 3.57], "Direct": [73.04, 1.16], "x": [74.2, 3.78], "tech": [77.98, 4.18], "business": [82.16, 3.58], "world": [85.74, 3.88], "sport": [89.62, 3.58], "science": [93.2, 3.98], "culture": [97.18, 3.78], "design": [100.96, 3.78], "wellness": [104.74, 4.08], "politics": [108.82, 3.98], "education": [112.8, 3.68], "games": [116.48, 3.48], "none": [119.96, 3.38]}, "Willow": {"Gentle": [0.0, 3.97], "calendar": [3.97, 2.53], "weather": [6.5, 4.47], "gmail": [10.97, 3.17], "messages": [14.14, 3.37], "reminders": [17.51, 2.97], "canvas": [20.48, 3.57], "whatsapp": [24.05, 3.67], "sleep": [27.72, 3.17], "exercise": [30.89, 3.17], "cycle": [34.06, 3.17], "news": [37.23, 3.37], "spotify": [40.6, 2.87], "slack": [43.47, 3.37], "outlook": [46.84, 3.17], "mail": [50.01, 2.87], "discord": [52.88, 3.67], "wechat": [56.55, 2.97], "telegram": [59.52, 3.27], "music": [62.79, 3.37], "googlenews": [66.16, 3.07], "Upbeat": [69.23, 3.57], "Direct": [72.8, 1.16], "x": [73.96, 3.78], "tech": [77.74, 4.18], "business": [81.92, 3.58], "world": [85.5, 3.88], "sport": [89.38, 3.58], "science": [92.96, 3.98], "culture": [96.94, 3.78], "design": [100.72, 3.78], "wellness": [104.5, 4.08], "politics": [108.58, 3.98], "education": [112.56, 3.68], "games": [116.24, 3.48], "none": [119.72, 3.38]}}, tracks = {"River": "audio/River.mp3?v=2", "Sunny": "audio/Sunny.mp3?v=2", "Willow": "audio/Willow.mp3?v=2"};
     const symbols = {
+  block:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7 18.3 18.3"/>',
+  tone:'<path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2.4"/><circle cx="14" cy="17" r="2.4"/>',
   calendar:'<rect x="3.2" y="4.6" width="17.6" height="16.6" rx="3.5"/><path d="M7.7 2.4v4.2m8.6-4.2v4.2M3.5 9.5h17M7.9 13.5H8m4 0h.1m4 0h.1m-8.3 3.7H8m4 0h.1"/>',
   airpods: '<path d="M7.5 3c-3 0-5.5 1.7-5.5 4s1.4 3.6 3.7 3.8v8.5a1.6 1.6 0 0 0 3.2 0V10c.8-.7 1.2-1.8 1.2-3.3C10.1 4.2 9.2 3 7.5 3Zm9 0C19.5 3 22 4.7 22 7s-1.4 3.6-3.7 3.8v8.5a1.6 1.6 0 0 1-3.2 0V10c-.8-.7-1.2-1.8-1.2-3.3 0-2.5.9-3.7 2.6-3.7Z" stroke-width="1.55"/><path d="M7 6v1.5M17 6v1.5"/>',
   search:'<circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/>',
@@ -900,15 +969,21 @@ function toggleDetails(button){
   body.hidden=!view;
   body.innerHTML='';
   if(!view)return;
+  drawDetailBody(button);
+  if(!motionOff.matches)body.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+}
+function drawDetailBody(button){
+  const view=button.dataset.detail,body=$('#brief-detail');
   const list=playlist();
+  const extra=list.filter(item=>item.textOnly);
   body.setAttribute('aria-label',button.textContent.trim());
   body.innerHTML=view==='tasks'?actionItems(list):
-    `<div class="spoken">${list.map(({text},i)=>`<p data-line="${i}">${safe(text)}</p>`).join('')}</div>`;
+    `<div class="spoken">${list.filter(item=>!item.textOnly).map(({text},i)=>`<p data-line="${i}">${safe(text)}</p>`).join('')}
+     ${extra.length?`<h3>News · Text only</h3>${extra.map(item=>`<p>${safe(item.text)}</p>`).join('')}`:''}</div>`;
   body.scrollTop=0;
   body.onwheel=body.ontouchstart=()=>{body.dataset.follow='false';};
   body.dataset.follow='true';
   markSentence();
-  if(!motionOff.matches)body.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
 }
 function markSentence(){
   if(page.dataset.view!=='transcript')return;
@@ -934,7 +1009,7 @@ const monthName=d=>d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const dateLabel=d=>d.toLocaleDateString('en-US',{month:'long',weekday:'long',day:'numeric',year:'numeric'});
 const storageDay=d=>'daybreak.transcript.'+dayKey(d);
 function saveDailyText(){
-  const paragraphs=playlist().map(entry=>entry.text);
+  const paragraphs=playlist().map(entry=>entry.textOnly?'Text only · '+entry.text:entry.text);
   try{localStorage.setItem(storageDay(new Date()),JSON.stringify(paragraphs));}catch{}
   return paragraphs;
 }
@@ -1043,6 +1118,403 @@ function navigateCalendar(button){
   $(focus,sheet).focus({preventScroll:true});
 }
 
+    const muteGroups={
+  messages:['Messages & chats',['messages','whatsapp','wechat','telegram','discord','slack']],
+  mail:['Emails',['gmail','mail','outlook']],
+  health:['Health updates',['health']],
+  news:['News & social',['news','x','googlenews']],
+  schedule:['Events & reminders',['calendar','reminders','canvas']],
+  music:['Music',['music','spotify']]
+};
+const schedules={manual:'Manual',alarm:'Alarm off',later:'After waking',airpods:'AirPods',place:'At a place',transit:'In transit'};
+const travelOptions=['Any travel','Walking','Driving','Riding public transit'];
+let wasPlaying=false, prefsScroll=0, appScroll=0, pendingPlace=false;
+const speedLabel=s=>Number(s).toFixed(1)+'×';
+const subpanels=['settings','sources','blocked','sourceTopics'];
+function muted(app,id,text){
+  if(state.muted.some(group=>muteGroups[group]?.[1].includes(app)))return true;
+  const search=normalize([names[app],text,sections[id]?.[0],topics[id]?.[1]].join(' '));
+  return state.blocked.some(word=>{
+    const q=normalize(word);
+    if(!/^[a-z0-9]+$/.test(q))return search.includes(q);
+    return search.split(/[^a-z0-9]+/).includes(q);
+  });
+}
+function selectPref(id,label,items,selected,symbol){
+  return `<label class="pref-row">${symbol?icon(symbol):''}<span>${label}</span>
+    <select data-pref="${id}" aria-label="${label}">${Object.entries(items).map(([value,title])=>
+      `<option value="${safe(value)}" ${value===selected?'selected':''}>${safe(title)}</option>`).join('')}</select>${icon('down',14)}</label>`;
+}
+function prefLink(id,label,symbol,value){
+  return `<button class="pref-row" data-panel="${id}">${icon(symbol)}<span>${label}</span><small>${value}</small>${icon('right',15)}</button>`;
+}
+function togglePref(type,id,on,label,disabled=false){
+  return `<button role="switch" aria-label="${safe(label)}" aria-checked="${on}" data-toggle="${type}" data-id="${id}" class="switch" ${disabled?'disabled':''}></button>`;
+}
+function counter(id,label,max){
+  return `<div class="pref-row count-row"><span>${label}</span><div class="pref-count">
+    <button aria-label="Decrease ${label}" data-delta="-1" ${state[id]<=1?'disabled':''}>${icon('minus',16)}</button>
+    <input aria-label="${label} in minutes" type="number" min="1" max="${max}" inputmode="numeric" data-pref="${id}" value="${state[id]}">min
+    <button aria-label="Increase ${label}" data-delta="1" ${state[id]>=max?'disabled':''}>${icon('plus',16)}</button></div></div>`;
+}
+function settingsBody(){
+  const options=items=>Object.fromEntries(items.map(k=>[k,k]));
+  const schedule=pendingPlace?'place':state.start==='location'?state.trigger:state.start;
+  const excluded=state.blocked.length+state.muted.length;
+  return `<div class="pref-group">
+    ${prefLink('sources','Apps','grid',state.apps.length+' selected')}
+    ${prefLink('blocked','Blocked content','block',excluded||'None')}
+    </div>
+    <div class="pref-group">
+      <div class="pref-row">${icon('clock')}<span>Time limit</span>${togglePref('limit','limit',state.length==='limit','Time limit')}</div>
+      ${state.length==='limit'?counter('minutes','Podcast length',60):''}
+      ${selectPref('start','Play when',schedules,schedule,'alarm')}
+      ${schedule==='later'?counter('delay','Wake-up delay',180):''}
+      ${schedule==='place'?`<div class="pref-row place-row"><input id="pref-place" placeholder="Place or address" maxlength="70" aria-label="Place or address" value="${safe(state.place)}">
+        <button data-action="setPlace" class="text-button" ${!state.place?'disabled':''}>Set</button></div>`:''}
+      ${schedule==='transit'?selectPref('transit','Travel',options(travelOptions),state.transit,'train'):''}
+    </div>
+    <div class="pref-group">
+      ${selectPref('voice','Voice',options(Object.keys(voices)),state.voice,'voice')}
+      ${selectPref('tone','Tone',options(Object.keys(tones)),state.tone,'tone')}
+      <div class="speed-row">
+        <label for="speed">${icon('speed')}Playback speed<output for="speed">${speedLabel(state.speed)}</output></label>
+        <div class="track" style="--percent:${(state.speed-.5)*50}%"><input id="speed" aria-label="Playback speed" aria-valuetext="${speedLabel(state.speed)}" type="range" min="0.5" max="2.5" step="0.1" value="${state.speed}"></div>
+        <div class="ends"><span>0.5×</span><span>2.5×</span></div>
+      </div>
+    </div>
+    ${stored?'':'<p class="settings-note">Your choices only last for this session.</p>'}
+    ${textButton('restart','Review setup')}`;
+}
+function sourceControls(){
+  return `<div class="pref-group">${appIds.map(id=>{
+    const active=state.apps.includes(id);
+    const child=active&&newsApps.includes(id);
+    return `<div class="pref-row">${photo(id)}<span>${names[id]}</span>
+      ${child?`<button class="topic-edit" data-source="${id}" aria-label="${names[id]} interests">Interests ${icon('right',13)}</button>`:''}
+      ${togglePref('app',id,active,names[id],active&&state.apps.length===1)}</div>
+      ${id==='health'&&active?Object.entries(topics).map(([k,[,name]])=>
+        `<div class="pref-row pref-indent"><span>${name}</span>${togglePref('health',k,state.health.includes(k),name,state.health.includes(k)&&state.health.length===1)}</div>`).join(''):''}`;
+    }).join('')}</div>`;
+}
+function blockedBody(){
+  return `<h3 class="pref-caption">Keywords & phrases</h3>
+    <form id="block-form"><input id="block-word" type="text" maxlength="72" placeholder="Add a word, name or phrase" aria-label="Blocked keyword" autocomplete="off" enterkeyhint="done">
+      <button type="submit" aria-label="Add keyword" disabled>${icon('plus')}</button></form>
+    <div class="tag-list muted-tags">${state.blocked.map((word,i)=>
+      `<button class="interest keyword" data-unblock="${i}" aria-label="Unblock ${safe(word)}"><span>${safe(word)}</span>${icon('cross',14)}</button>`).join('')}</div>
+    <h3 class="pref-caption">Mute by category</h3>
+    <div class="pref-group">${Object.entries(muteGroups).map(([id,[name]])=>
+      `<div class="pref-row"><span>${name}</span>${togglePref('mute',id,state.muted.includes(id),'Mute '+name)}</div>`).join('')}</div>`;
+}
+function drawSettings(){
+  const titles={settings:'Settings',blocked:'Blocked content',sources:'Apps',sourceTopics:'Interests'};
+  const parent=modal==='sourceTopics'?'sources':'settings';
+  sheet.innerHTML=`<div class="prefs-head">
+    ${modal==='settings'?'':`<button class="prefs-back" aria-label="Back" data-panel="${parent}">${icon('left',20)}</button>`}
+    <h2 id="sheet-title" tabindex="-1">${modal==='sourceTopics'?names[draft.app]+' interests':titles[modal]}</h2>
+    <button class="prefs-done" data-action="${modal==='sourceTopics'?'saveTopics':'donePrefs'}">${modal==='sourceTopics'?'Save':'Done'}</button></div>
+    <div class="prefs-content">${modal==='settings'?settingsBody():modal==='sources'?sourceControls():modal==='blocked'?blockedBody():interestsBody()}</div>`;
+  if(modal==='sourceTopics'){
+    $('.sheet-footer',sheet).remove();
+    drawFilters();
+  }
+  sheet.scrollTop=0;
+}
+function showSettings(){
+  wasPlaying=speaking&&!paused;
+  if(wasPlaying)toggleOrb();
+  prefsScroll=appScroll=0;
+  pendingPlace=false;
+  openModal('settings',$('.orb-settings'));
+}
+function redrawPrefs(focus,where=sheet.scrollTop){
+  drawSettings();
+  sheet.scrollTop=where;
+  if(focus)$(focus,sheet)?.focus({preventScroll:true});
+}
+function changePanel(next){
+  if(modal==='settings')prefsScroll=sheet.scrollTop;
+  if(modal==='sources')appScroll=sheet.scrollTop;
+  modal=next;
+  sheet.dataset.kind=next;
+  redrawPrefs('#sheet-title',next==='settings'?prefsScroll:next==='sources'?appScroll:0);
+}
+function updatePref(){
+  savePreferences();
+  const current=playlist();
+  if(job&&(job.voice!==state.voice||job.tone!==state.tone||
+    job.list.map(l=>l.id).join()!==current.map(l=>l.id).join()))stopVoice();
+  if(job)setRate();
+  const tab=$('.detail-toggle[aria-expanded=true]');
+  if(tab)drawDetailBody(tab);
+}
+function setPlace(){
+  const place=$('#pref-place')?.value.trim();
+  if(!place)return;
+  Object.assign(state,{start:'location',trigger:'place',place});
+  pendingPlace=false;
+  updatePref();
+}
+function prefsClick(button){
+  const d=button.dataset;
+  if(d.panel)return changePanel(d.panel);
+  if(d.action==='donePrefs'){
+    if($('#pref-place'))setPlace();
+    closeModal();return;
+  }
+  if(d.action==='setPlace'){setPlace();redrawPrefs('[data-pref=start]');return;}
+  if(d.source){
+    const {topics,keywords}=filterFor(d.source);
+    draft={app:d.source,topics:topics.slice(),keywords:keywords.slice()};
+    return changePanel('sourceTopics');
+  }
+  if(d.action==='saveTopics'){
+    state.interests[draft.app]={topics:draft.topics,keywords:draft.keywords};
+    updatePref();return changePanel('sources');
+  }
+  if(d.unblock!=null)state.blocked.splice(Number(d.unblock),1);
+  else if(d.delta){
+    const input=$('input',button.parentElement);
+    state[input.dataset.pref]=Math.min(+input.max,Math.max(1,+input.value+Number(d.delta)));
+  }else if(d.toggle==='limit')state.length=state.length==='limit'?'any':'limit';
+  else if(d.toggle==='app'){
+    changeList(state.apps,d.id);
+    if(d.id==='health'&&!state.health.length)state.health=['sleep'];
+  }else if(d.toggle==='health')changeList(state.health,d.id);
+  else if(d.toggle==='mute')changeList(state.muted,d.id);
+  else return;
+  updatePref();
+  redrawPrefs(d.toggle?`[data-toggle="${d.toggle}"][data-id="${d.id}"]`:d.delta?`[data-pref="${$('input',button.parentElement).dataset.pref}"]`:'#block-word');
+}
+function bindSettings(){
+sheet.addEventListener('change',({target:t})=>{
+  const field=t.dataset.pref;
+  if(!field)return;
+  if(field==='start'){
+    pendingPlace=t.value==='place';
+    if(t.value==='transit')Object.assign(state,{start:'location',trigger:'transit'});
+    else if(!pendingPlace)state.start=t.value;
+  }else if(t.type==='number'){
+    t.value=state[field]=Math.max(1,Math.min(+t.max,Math.round(+t.value||state[field])));
+    const buttons=$$('button',t.parentElement);
+    buttons[0].disabled=t.value==='1';
+    buttons[1].disabled=t.value===t.max;
+    return updatePref();
+  }else state[field]=t.value;
+  updatePref();
+  if(field==='start')redrawPrefs(pendingPlace?'#pref-place':'[data-pref=start]');
+});
+sheet.addEventListener('input',({target:t})=>{
+  if(t.id==='block-word'){
+    const word=normalize(t.value);
+    $('#block-form button').disabled=!word||state.blocked.some(item=>normalize(item)===word);
+  }
+  if(t.id==='pref-place')$('[data-action=setPlace]').disabled=!t.value.trim();
+  if(t.id==='speed'){
+    state.speed=+t.value;
+    t.parentElement.style.setProperty('--percent',(state.speed-.5)*50+'%');
+    $('output',sheet).value=speedLabel(state.speed);
+    t.setAttribute('aria-valuetext',speedLabel(state.speed));
+    updatePref();
+  }
+});
+sheet.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id!=='block-form'||$('#block-form button').disabled)return;
+  state.blocked.push($('#block-word').value.trim().replace(/\s+/g,' '));
+  updatePref();
+  redrawPrefs('#block-word');
+});
+}
+
+    function playlist(){
+  const {voice,tone}=state;
+  const order=new Set(['calendar','weather','reminders','canvas',...appIds]);
+  const spoken=[], extra=[], headlines=new Set();
+  let time=0, foundNews=false;
+  function add(app,id){
+    const text=id==='Direct'&&voice!=='River'?'Good morning.':lines[id];
+    if(app&&muted(app,id,text))return;
+    const [offset,duration]=cues[voice][id];
+    // The appended block of the River recording has a different narrator.
+    // Keep unmatched headlines readable without switching speakers.
+    if(voice==='River'&&offset>=cues.River.x[0]){
+      extra.push({id,text,textOnly:true});
+      return;
+    }
+    if(state.length==='limit'&&(time+duration)>state.minutes*60*state.speed)return;
+    spoken.push({id,text,time,offset,duration});
+    time+=duration+tones[tone].gap;
+  }
+  add(null,tone);
+  for(const app of order){
+    if(!state.apps.includes(app))continue;
+    if(newsApps.includes(app)){
+      for(const id of newsFor(app)){
+        foundNews=true;
+        if(!muted(app,id,lines[id]))headlines.add(id);
+      }
+    }else if(app==='health'){
+      for(const id of state.health)add(app,id);
+    }else add(app,app);
+  }
+  if(!foundNews&&newsApps.some(app=>state.apps.includes(app)))add('news','none');
+  for(const id of headlines)add(null,id);
+  return step===3?spoken.slice(0,2):spoken.concat(extra);
+}
+function message(){return playlist().filter(item=>!item.textOnly).map(item=>item.text).join(' ');}
+let speaking=false,paused=false,context,analyser,animation,job,cache,media;
+function reflectPlayback(mode){
+  if(step!==4||!orb)return;
+  const button=$('.orb');
+  const label={idle:'Play morning brief',loading:'Cancel playback',playing:'Pause morning brief',paused:'Resume morning brief'}[mode];
+  button.dataset.playback=mode;
+  button.setAttribute('aria-label',label);
+  button.title=label;
+  orb.set(mode);
+}
+function feedback(symbol){
+  const mark=$('.orb-mark');
+  if(!mark)return;
+  mark.getAnimations().forEach(anim=>anim.cancel());
+  mark.innerHTML=icon(symbol,24);
+  mark.animate([{opacity:1},{opacity:1,offset:.48},{opacity:0}],{duration:620,easing:'ease-out'});
+}
+function stopVoice(){
+  cancelAnimationFrame(animation);
+  const old=job;
+  job=null;
+  if(media&&old){
+    media.onended=media.onerror=null;
+    media.pause();
+    media.removeAttribute('src');
+    media.load();
+    if(old.url)URL.revokeObjectURL(old.url);
+  }
+  markSentence();
+  speaking=paused=false;
+  root.classList.remove('playing');
+  const control=$('[data-action=listen]');
+  if(control)control.innerHTML=listenLabel(false);
+  const caption=$('#caption')||$('.player-notice');
+  if(caption)caption.hidden=true;
+  reflectPlayback('idle');
+}
+function failed(current){
+  if(job!==current)return;
+  stopVoice();
+  const notice=$('#caption')||$('.player-notice');
+  notice.textContent='Tap to start playback.';
+  notice.hidden=false;
+}
+function loadVoice(voice){
+  if(cache?.voice===voice)return cache.loading;
+  const entry=cache={voice};
+  entry.loading=fetch(tracks[voice]).then(response=>{
+    if(!response.ok)throw Error('Voice download failed');
+    return response.arrayBuffer();
+  }).then(data=>new OfflineAudioContext(1,1,24000).decodeAudioData(data))
+    .then(buffer=>entry.buffer=buffer)
+    .catch(error=>{if(cache===entry)cache=null;throw error;});
+  return entry.loading;
+}
+// Assemble only selected clips in memory. The browser handles pitch-preserving
+// playback and exposes the same media clock for highlighting at every speed.
+function audioURL(buffer,list){
+  const rate=buffer.sampleRate;
+  const last=list.at(-1);
+  const size=Math.ceil((last.time+last.duration)*rate)*2;
+  const data=new DataView(new ArrayBuffer(44+size));
+  function text(pos,value){for(let i=0;i<value.length;i++)data.setUint8(pos+i,value.charCodeAt(i));}
+  text(0,'RIFF');data.setUint32(4,size+36,true);text(8,'WAVEfmt ');
+  data.setUint32(16,16,true);data.setUint16(20,1,true);data.setUint16(22,1,true);
+  data.setUint32(24,rate,true);data.setUint32(28,rate*2,true);
+  data.setUint16(32,2,true);data.setUint16(34,16,true);
+  text(36,'data');data.setUint32(40,size,true);
+  const pcm=buffer.getChannelData(0);
+  for(const {time,offset,duration} of list){
+    const first=Math.round(offset*rate),dest=Math.round(time*rate);
+    const len=Math.min(Math.round(duration*rate),pcm.length-first,size/2-dest);
+    for(let i=0;i<len;i++)data.setInt16(44+(dest+i)*2,Math.max(-1,Math.min(1,pcm[first+i]))*32767,true);
+  }
+  return URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
+}
+function setRate(){
+  if(!media)return;
+  media.preservesPitch=true;
+  media.defaultPlaybackRate=media.playbackRate=state.speed;
+}
+const samples=new Float32Array(1024);
+function meter(){
+  if(!orb||paused||!job||!job.ready)return;
+  const index=job.spoken.findLastIndex(line=>line.time<=media.currentTime);
+  if(job.index!==index){job.index=index;markSentence();}
+  if(!motionOff.matches){
+    analyser.getFloatTimeDomainData(samples);
+    let sum=0;
+    for(const x of samples)sum+=x*x;
+    orb.pulse(Math.min(1,Math.sqrt(sum/samples.length)*6));
+  }
+  animation=requestAnimationFrame(meter);
+}
+function toggleOrb(){
+  if(!speaking){feedback('play');playSample();return;}
+  if(!job.ready)return stopVoice();
+  const current=job;
+  paused=!paused;
+  if(paused){
+    cancelAnimationFrame(animation);
+    media.pause();
+  }else{
+    Promise.all([context.resume(),media.play()]).catch(()=>{if(!paused)failed(current);});
+    meter();
+  }
+  reflectPlayback(paused?'paused':'playing');
+  feedback(paused?'pause':'play');
+}
+async function playSample(){
+  if(speaking)return stopVoice();
+  const list=playlist();
+  const current=job={list,spoken:list.filter(line=>!line.textOnly),voice:state.voice,tone:state.tone,index:-1};
+  speaking=true;
+  root.classList.add('playing');
+  if(step===4){
+    $('.player-notice').hidden=true;
+    reflectPlayback('loading');
+    if(list.length!==current.spoken.length&&current.spoken.length===1&&!page.dataset.view)
+      toggleDetails($('[data-detail=transcript]'));
+  }else{
+    $('[data-action=listen]').innerHTML=listenLabel(true);
+    $('#caption').textContent=message();
+    $('#caption').hidden=false;
+  }
+  try{
+    if(!context){
+      context=new (window.AudioContext||window.webkitAudioContext)();
+      analyser=context.createAnalyser();
+      analyser.fftSize=samples.length;
+      media=new Audio();
+      media.playsInline=true;
+      context.createMediaElementSource(media).connect(analyser);
+      analyser.connect(context.destination);
+    }
+    const ready=context.resume();
+    const buffer=cache?.voice===state.voice&&cache.buffer?cache.buffer:await loadVoice(state.voice);
+    if(job!==current)return;
+    current.url=audioURL(buffer,current.spoken);
+    media.src=current.url;
+    setRate();
+    media.onended=()=>{if(job===current)stopVoice();};
+    media.onerror=()=>failed(current);
+    await Promise.all([ready,media.play()]);
+    if(job!==current)return;
+    current.ready=true;
+    reflectPlayback('playing');
+    meter();
+  }catch{failed(current);}
+}
+
     const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
 const safe = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1064,20 +1536,21 @@ const voices = {
   Sunny:{bars:[8,19,12,32,19,25,8]}
 };
 const tones = {Gentle:{gap:.32}, Upbeat:{gap:.09}, Direct:{gap:.04}};
-const speeds = ['Slower','Normal','Faster'];
+const oldRates={Slower:.84, Normal:1, Faster:1.2};
 const defaultState = {
   apps:['gmail','messages','calendar','weather'], health:[],
   length:'limit', minutes:5, start:'manual', delay:10,
   trigger:'place', place:'', transit:'Any travel',
-  voice:'Willow', tone:'Gentle', speed:'Normal', interests:{}
+  voice:'Willow', tone:'Gentle', speed:1, interests:{}, muted:[], blocked:[]
 };
 const appIds = Object.keys(names), mainApps = appIds.slice(0,12), extraApps = appIds.slice(12);
-let state = {...defaultState}, step = 0, editing = false, beforeEdit, modal = null, anchor, draft, stored=true;
+let state = {...defaultState}, step = 0, modal = null, anchor, draft, stored=true;
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (saved && saved.voice in voices && saved.tone in tones && saved.apps?.length && saved.apps.every(id => appIds.includes(id))) {
     state = {...state,...saved};
-    if(!speeds.includes(state.speed))state.speed='Normal';
+    state.speed=oldRates[state.speed]||Number(state.speed)||1;
+    state.speed=Math.max(.5,Math.min(2.5,Math.round(state.speed*10)/10));
     step = 4;
   }
 } catch { stored=false; }
@@ -1180,6 +1653,8 @@ function timingPage(){
      </div>`;
 }
 function voicePage(){
+  // Decode while the user chooses a tone so playback can start on Finish.
+  loadVoice(state.voice).catch(()=>{});
   const profiles = Object.entries(voices).map(([name,{bars}])=>radio('voice',name,name,
     `${tick}<span class="voice-sample" aria-hidden="true">${bars.map(h=>`<i style="height:${h}px"></i>`).join('')}</span><span>${name}</span>`,'voice-choice')).join('');
   const toneButtons = Object.keys(tones).map(name=>radio('tone',name,name,name,'chip')).join('');
@@ -1202,29 +1677,6 @@ function playerPage(){
     ${detailControls()}
     <p class="player-notice" role="status" hidden></p>`;
 }
-function settingsBody(){
-  const row = (id,symbol,title,value)=>`<button class="row" data-edit="${id}">
-    <span class="round">${icon(symbol,21)}</span><span class="copy"><strong>${title}</strong>${value}</span><span class="arrow">${icon('right',17)}</span></button>`;
-  const list = state.apps.slice(0,6).map(photo).join('')+(state.apps.length>6?'+'+(state.apps.length-6):'');
-  return `<div class="summary">
-      ${row(0,'grid',countLabel(),`<span class="mini-icons">${list}</span>`)}
-      ${row(1,'clock','Length',`<small>${state.length==='limit'?'Up to '+mins(state.minutes):'As long as it takes'}</small>`)}
-      ${row(2,'alarm','Playback',`<small>${safe(timingLabel())}</small>`)}
-      ${row(3,'voice','Voice & tone',`<small>${state.voice} · ${state.tone}</small>`)}
-      <div class="speed-control">
-       <h3>${icon('speed',20)}Playback speed</h3>
-       <div class="segments" role="radiogroup" aria-label="Playback speed">
-         ${speeds.map(speed=>radio('speed',speed,speed,speed,'speed-option')).join('')}
-       </div>
-      </div>
-     </div>
-     ${stored?'':'<p class="settings-note">Your choices only last for this session.</p>'}
-     ${textButton('restart','Review setup')}`;
-}
-function showSettings(){
-  if(speaking && !paused)toggleOrb();
-  openModal('settings',$('.orb-settings'));
-}
 const screens = [appPage,durationPage,timingPage,voicePage,playerPage];
 function render(initial=false, backwards=false){
   stopVoice();
@@ -1236,11 +1688,11 @@ function render(initial=false, backwards=false){
   page.dataset.view='';
   page.innerHTML = screens[step]();
   if(step===4)orb=mountOrb($('.orb'),motionOff);
-  const showBack = editing || (step>0 && step<4);
-  const back = showBack ? `<button class="back" data-action="back">${editing?'Cancel':icon('back',19)+'Back'}</button>` : '';
+  const showBack = step>0 && step<4;
+  const back = showBack ? `<button class="back" data-action="back">${icon('back',19)+'Back'}</button>` : '';
   actions.classList.toggle('paired',showBack);
   actions.innerHTML = step===4 ? '' :
-    back+primary('next',editing?'Save changes':step===3?'Finish setup':'Continue',!editing && step!==3,step===0&&!state.apps.length);
+    back+primary('next',step===3?'Finish setup':'Continue',step!==3,step===0&&!state.apps.length);
   scroll.scrollTop=0;
   if (!initial) {
     $('h1').focus({preventScroll:true});
@@ -1276,9 +1728,8 @@ function savePreferences(){
 function finish(){
   if(state.start!=='location')Object.assign(state,{place:'',trigger:'place',transit:'Any travel'});
   savePreferences();
-  const changed=editing;
-  editing=false; step=4; render();
-  if(changed)showSettings();
+  step=4;render();
+  playSample();
 }
 
 // Sheets stage changes until the user taps the primary action.
@@ -1301,7 +1752,7 @@ function showModal(){
   const header=`<div class="sheet-header"><h2 id="sheet-title" tabindex="-1">${labels[modal]}</h2>
     <button data-action="close" class="close" aria-label="Close">${icon('cross',21)}</button></div>`;
   let body='';
-  if(modal==='settings')body=settingsBody();
+  if(subpanels.includes(modal))return drawSettings();
   else if (modal==='interests')body=interestsBody();
   else if (modal==='more') {
     body=`<div class="app-grid" role="group" aria-label="Additional apps">${tiles(extraApps,draft)}</div>`+primary('apply','Done',false);
@@ -1327,10 +1778,13 @@ function showModal(){
   syncRadios();
 }
 function closeModal(){
+  const resume=subpanels.includes(modal)&&wasPlaying;
+  wasPlaying=false;
   shade.hidden=true;
   sheet.innerHTML='';
   [nav,scroll,actions].forEach(el=>el.inert=false);
   modal=null;
+  if(resume){if(!speaking)playSample();else if(paused)toggleOrb();}
   if(anchor?.isConnected)anchor.focus({preventScroll:true});
   else if (step===2) $('[data-value=location]').focus({preventScroll:true});
   else if(step===0) $('[data-action=more]').focus({preventScroll:true});
@@ -1386,16 +1840,6 @@ function selectRadio(button){
   const {group,value}=button.dataset;
   if(group==='start' && value==='location')return openModal('place',button);
   if(state[group]===value)return;
-  if(group==='speed'){
-    const expanded=$('.detail-toggle[aria-expanded=true]');
-    stopVoice();
-    state.speed=value;
-    savePreferences();
-    for(const option of $$('.speed-option'))option.setAttribute('aria-checked',String(option===button));
-    syncRadios();
-    if(expanded){toggleDetails(expanded);toggleDetails(expanded);}
-    return;
-  }
   if(['tone','voice'].includes(group))stopVoice();
   state[group]=value;
   refresh(button);
@@ -1415,151 +1859,6 @@ function changeMinutes(field, newValue, commit=true){
 }
 function listenLabel(active){
   return icon(active?'stop':'play',20)+(active?'Stop playback':'Preview voice');
-}
-function trackKey(){
-  return state.voice+(state.speed==='Normal'?'':'-'+state.speed);
-}
-function playlist(){
-  const {voice,tone}=state;
-  const gap=tones[tone].gap;
-  const order=new Set(['calendar','weather','reminders','canvas',...appIds]);
-  const ids=[tone], headlines=new Set();
-  for(const id of order){
-    if(!state.apps.includes(id))continue;
-    if(newsApps.includes(id)){
-      for(const story of newsFor(id))headlines.add(story);
-    }else if(id==='health')ids.push(...state.health);
-    else ids.push(id);
-  }
-  if(!headlines.size&&newsApps.some(id=>state.apps.includes(id)))headlines.add('none');
-  ids.push(...headlines);
-  const list=[];
-  let time=0;
-  for(const id of ids){
-    const [offset,duration]=cues[trackKey()][id];
-    if(state.length==='limit'&&time+duration>state.minutes*60)break;
-    const text=id==='Direct'&&voice!=='River'?'Good morning.':lines[id];
-    list.push({id,offset,duration,time,text});
-    time+=duration+gap;
-    if(step===3&&list.length===2)break;
-  }
-  return list;
-}
-function message(){return playlist().map(item=>item.text).join(' ');}
-let speaking=false,paused=false,context,analyser,animation,job,cache;
-function reflectPlayback(mode){
-  if(step!==4||!orb)return;
-  const button=$('.orb');
-  const label={idle:'Play morning brief',loading:'Cancel playback',playing:'Pause morning brief',paused:'Resume morning brief'}[mode];
-  button.dataset.playback=mode;
-  button.setAttribute('aria-label',label);
-  button.title=label;
-  orb.set(mode);
-}
-function feedback(symbol){
-  const mark=$('.orb-mark');
-  if(!mark)return;
-  mark.getAnimations().forEach(anim=>anim.cancel());
-  mark.innerHTML=icon(symbol,24);
-  mark.animate([{opacity:1},{opacity:1,offset:.48},{opacity:0}],{duration:620,easing:'ease-out'});
-}
-function stopVoice(){
-  cancelAnimationFrame(animation);
-  if(job)for(const source of job.sources){
-    source.onended=null;
-    source.stop();
-    source.disconnect();
-  }
-  job=null;
-  markSentence();
-  speaking=paused=false;
-  root.classList.remove('playing');
-  const control=$('[data-action=listen]');
-  if(control)control.innerHTML=listenLabel(false);
-  const caption=$('#caption')||$('.player-notice');
-  if(caption)caption.hidden=true;
-  reflectPlayback('idle');
-}
-function failed(current){
-  if(job!==current)return;
-  stopVoice();
-  const notice=$('#caption')||$('.player-notice');
-  notice.textContent='Couldn’t play audio. Tap to try again.';
-  notice.hidden=false;
-}
-async function loadVoice(track){
-  if(cache?.track===track)return cache.buffer;
-  const response=await fetch(tracks[track]);
-  if(!response.ok)throw Error('Voice download failed');
-  const buffer=await context.decodeAudioData(await response.arrayBuffer());
-  if(trackKey()===track)cache={voice:state.voice,track,buffer};
-  return buffer;
-}
-const samples=new Float32Array(1024);
-function meter(){
-  if(!orb||paused||!speaking)return;
-  if(job.list[job.index+1]?.time<=context.currentTime-job.start){
-    job.index++;
-    markSentence();
-  }
-  if(!motionOff.matches){
-    analyser.getFloatTimeDomainData(samples);
-    let sum=0;
-    for(const x of samples)sum+=x*x;
-    orb.pulse(Math.min(1,Math.sqrt(sum/samples.length)*6));
-  }
-  animation=requestAnimationFrame(meter);
-}
-function toggleOrb(){
-  if(!speaking){feedback('play');playSample();return;}
-  if(!job.sources.length)return stopVoice();
-  const current=job;
-  paused=!paused;
-  if(paused){
-    cancelAnimationFrame(animation);
-    context.suspend().catch(()=>failed(current));
-  }else{
-    context.resume().catch(()=>failed(current));
-    meter();
-  }
-  reflectPlayback(paused?'paused':'playing');
-  feedback(paused?'pause':'play');
-}
-async function playSample(){
-  if(speaking)return stopVoice();
-  const current=job={sources:[],list:playlist(),index:-1};
-  speaking=true;
-  root.classList.add('playing');
-  if(step===4){
-    $('.player-notice').hidden=true;
-    reflectPlayback('loading');
-  }else{
-    $('[data-action=listen]').innerHTML=listenLabel(true);
-    $('#caption').textContent=message();
-    $('#caption').hidden=false;
-  }
-  try{
-    if(!context){
-      context=new (window.AudioContext||window.webkitAudioContext)();
-      analyser=context.createAnalyser();
-      analyser.fftSize=samples.length;
-      analyser.connect(context.destination);
-    }
-    // Unlock audio within the tap, before network or decoding work.
-    const [,buffer]=await Promise.all([context.resume(),loadVoice(trackKey())]);
-    if(job!==current)return;
-    const start=current.start=context.currentTime+.035;
-    for(const line of current.list){
-      const source=context.createBufferSource();
-      source.buffer=buffer;
-      source.connect(analyser);
-      current.sources.push(source);
-      source.start(start+line.time,line.offset,line.duration);
-    }
-    current.sources.at(-1).onended=()=>{if(current===job)stopVoice();};
-    reflectPlayback('playing');
-    meter();
-  }catch{failed(current);}
 }
 function press(button){
   const d=button.dataset;
@@ -1594,23 +1893,16 @@ function press(button){
     return changeMinutes(field,state[field]+Number(d.add));
   }
   if(d.group)return selectRadio(button);
-  if(d.edit!=null){
-    closeModal();
-    editing=true;
-    beforeEdit=JSON.parse(JSON.stringify(state));
-    step=Number(d.edit);render(false,true);return;
-  }
+  if(subpanels.includes(modal)&&d.action!=='restart')return prefsClick(button);
   switch(d.action){
     case 'next':
       if(step===0&&!state.apps.length)return;
-      if(editing||step===3)finish();
+      if(step===3)finish();
       else {step++;render();}
       break;
     case 'back':
-      if(editing){editing=false;state=beforeEdit;step=4;}
-      else step=Math.max(0,step-1);
+      step=Math.max(0,step-1);
       render(false,true);
-      if(step===4)showSettings();
       break;
     case 'orb':toggleOrb();break;
     case 'settings':showSettings();break;
@@ -1618,7 +1910,7 @@ function press(button){
     case 'apply':applyModal();break;
     case 'close':closeModal();break;
     case 'listen':playSample();break;
-    case 'restart':closeModal();step=0;render(false,true);break;
+    case 'restart':wasPlaying=false;closeModal();step=0;render(false,true);break;
   }
 }
 root.addEventListener('click',e=>{
@@ -1635,17 +1927,18 @@ root.addEventListener('input',({target:t})=>{
     draft.place=t.value;
     $('[data-action=apply]').disabled=!t.value.trim();
   }
-  if(t.type==='range')changeMinutes('minutes',t.value);
-  if(t.type==='number')changeMinutes(t.closest('.stepper').dataset.field,t.value,false);
+  if(!modal&&t.type==='range')changeMinutes('minutes',t.value);
+  if(!modal&&t.type==='number')changeMinutes(t.closest('.stepper').dataset.field,t.value,false);
 });
 root.addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select();});
 root.addEventListener('focusout',e=>{
   const t=e.target;
-  if(t.type==='number'&&t.isConnected)changeMinutes(t.closest('.stepper').dataset.field,t.value);
+  if(!modal&&t.type==='number'&&t.isConnected)changeMinutes(t.closest('.stepper').dataset.field,t.value);
 });
 document.addEventListener('keydown',e=>{
   const t=e.target;
   if(e.isComposing)return;
+  if(t.id==='pref-place'&&e.key==='Enter'){e.preventDefault();setPlace();t.blur();return;}
   if(t.id==='query'&&e.key==='Enter'){
     e.preventDefault();
     const add=$('[data-action=addWord]');
@@ -1665,11 +1958,13 @@ document.addEventListener('keydown',e=>{
   if(modal && e.key==='Escape'){
     e.preventDefault();
     if(modal==='episode')navigateCalendar($('[data-action=month]'));
+    else if(modal==='sourceTopics')changePanel('sources');
+    else if(modal==='sources'||modal==='blocked')changePanel('settings');
     else closeModal();
     return;
   }
   if(modal && e.key==='Tab'){
-    const options=$$('button:not(:disabled):not([tabindex="-1"]), input, .episode-copy',sheet).filter(el=>!el.hidden);
+    const options=$$('button:not(:disabled):not([tabindex="-1"]), input, select, .episode-copy',sheet).filter(el=>!el.hidden);
     const first=options[0], last=options.at(-1);
     if(e.shiftKey && (t===first||t.id==='sheet-title')){e.preventDefault();last.focus();}
     else if(!e.shiftKey&&t===last){e.preventDefault();first.focus();}
@@ -1688,6 +1983,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('pagehide',stopVoice);
 
+bindSettings();
 render(true);
 
   </script>

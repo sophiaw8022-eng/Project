@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>Daybreak · Your morning brief</title>
+  <title>Raydio · Your morning brief</title>
+  <meta name="application-name" content="Raydio">
+  <meta name="apple-mobile-web-app-title" content="Raydio">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23F7F2EB'/%3E%3Cpath d='M7 20v1m6-7v13m7-19v24m7-18v13m6-7v1' stroke='%238B9A6E' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>/* Inter
 Google Inc.
@@ -536,8 +538,13 @@ input[type=range]::-moz-range-thumb{height:24px;width:24px;border-radius:50%;bac
 .speed-row{padding:13px 0 12px}
 .speed-row output{margin-left:auto;font-variant-numeric:tabular-nums;color:#5d7046;font-weight:610}
 .speed-row .track{margin-top:3px}
-.speed-row .ends{font-size:.765rem;margin-top:-2px}
+.speed-row .track::before,.speed-row .track::after{left:12px;right:12px}
 .speed-row .track::before{background:var(--line)}
+.speed-row .track::after{width:calc((100% - 24px) * var(--progress))}
+.speed-scale{position:relative;margin:-1px 12px 0;height:31px;color:var(--muted);pointer-events:none}
+.speed-scale i{position:absolute;transform:translateX(-50%);height:5px;width:1.5px;border-radius:1px;background:#b9bcb2;font-style:normal}
+.speed-scale .major{height:8px;width:1.5px;background:var(--sage)}
+.speed-scale span{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-size:.76rem;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
 .switch{position:relative;width:45px;height:45px;flex:none;border-radius:20px}
 .switch:before,.switch:after{content:"";position:absolute;top:9px;left:0;width:45px;height:27px;border-radius:20px;background:#dedfda;transition:background var(--swift),transform var(--swift)}
 .switch:after{left:3px;top:12px;width:21px;height:21px;background:white;box-shadow:0 1px 3px #28282824}
@@ -1145,6 +1152,13 @@ const schedules={manual:'Manual',alarm:'Alarm off',later:'After waking',airpods:
 const travelOptions=['Any travel','Walking','Driving','Riding public transit'];
 let wasPlaying=false, prefsScroll=0, appScroll=0, pendingPlace=false;
 const speedLabel=s=>Number(s).toFixed(1)+'×';
+function speedScale(){
+  return Array.from({length:21},(_,i)=>{
+    const n=i+5;
+    const label=n%5===0?`<span>${n/10}×</span>`:'';
+    return `<i class="${label?'major':''}" style="left:${i*5}%">${label}</i>`;
+  }).join('');
+}
 const subpanels=['settings','sources','blocked','sourceTopics'];
 function muted(app,id,text){
   if(state.muted.some(group=>muteGroups[group]?.[1].includes(app)))return true;
@@ -1281,8 +1295,8 @@ function settingsBody(){
       ${selectPref('tone','Tone',options(Object.keys(tones)),state.tone,'tone')}
       <div class="speed-row">
         <label for="speed">${icon('speed')}Playback speed<output for="speed">${speedLabel(state.speed)}</output></label>
-        <div class="track" style="--percent:${(state.speed-.5)*50}%"><input id="speed" aria-label="Playback speed" aria-valuetext="${speedLabel(state.speed)}" type="range" min="0.5" max="2.5" step="0.1" value="${state.speed}"></div>
-        <div class="ends"><span>0.5×</span><span>2.5×</span></div>
+        <div class="track" style="--progress:${(state.speed-.5)/2}"><input id="speed" aria-label="Playback speed" aria-valuetext="${speedLabel(state.speed)}" type="range" min="0.5" max="2.5" step="0.1" value="${state.speed}"></div>
+        <div class="speed-scale" aria-hidden="true">${speedScale()}</div>
       </div>
     </div>
     ${stored?'':'<p class="settings-note">Your choices only last for this session.</p>'}
@@ -1419,7 +1433,7 @@ sheet.addEventListener('input',({target:t})=>{
   if(t.id==='pref-place')$('[data-action=setPlace]').disabled=!t.value.trim();
   if(t.id==='speed'){
     state.speed=+t.value;
-    t.parentElement.style.setProperty('--percent',(state.speed-.5)*50+'%');
+    t.parentElement.style.setProperty('--progress',(state.speed-.5)/2);
     $('output',sheet).value=speedLabel(state.speed);
     t.setAttribute('aria-valuetext',speedLabel(state.speed));
     updatePref();
@@ -1670,7 +1684,7 @@ function intro(title) {
   return `<div class="intro">${illustration(step)}<h1 tabindex="-1">${title}</h1></div>`;
 }
 function brand() {
-  return `<div class="brand">${icon('voice',23)}Daybreak</div>`;
+  return `<div class="brand">${icon('voice',23)}Raydio</div>`;
 }
 function updateHeader(){
   // Keep the same segments mounted so an interrupted transition can reverse.

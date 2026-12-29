@@ -1669,14 +1669,12 @@ const defaultState = {
 };
 const appIds = Object.keys(names), mainApps = appIds.slice(0,12), extraApps = appIds.slice(12);
 let state = {...defaultState}, step = -1, modal = null, anchor, draft, stored=true;
-let setupComplete=false;
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (saved && saved.voice in voices && saved.tone in tones && saved.apps?.length && saved.apps.every(id => appIds.includes(id))) {
     state = {...state,...saved};
     state.speed=oldRates[state.speed]||Number(state.speed)||1;
     state.speed=Math.max(.5,Math.min(2.5,Math.round(state.speed*10)/10));
-    setupComplete=true;
   }
 } catch { stored=false; }
 const motionOff = matchMedia('(prefers-reduced-motion:reduce)');
@@ -1690,7 +1688,6 @@ function intro(title) {
 }
 const radioMark=`<img src="${$('link[rel=icon]').href}" alt="" draggable="false">`;
 function welcomePage(){
-  if(setupComplete)loadVoice(state.voice).catch(()=>{});
   return `<div class="welcome-copy">
     <svg class="welcome-wave" aria-hidden="true" viewBox="0 0 240 88" fill="none">
       <path stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"
@@ -1866,10 +1863,6 @@ function savePreferences(){
 function finish(){
   if(state.start!=='location')Object.assign(state,{place:'',trigger:'place',transit:'Any travel'});
   savePreferences();
-  setupComplete=true;
-  startBrief();
-}
-function startBrief(){
   step=4;render();
   playSample();
 }
@@ -2038,7 +2031,6 @@ function press(button){
   if(subpanels.includes(modal)&&d.action!=='restart')return prefsClick(button);
   switch(d.action){
     case 'next':
-      if(step===-1&&setupComplete)return startBrief();
       if(step===0&&!state.apps.length)return;
       if(step===3)finish();
       else {step++;render();}
@@ -2053,7 +2045,7 @@ function press(button){
     case 'apply':applyModal();break;
     case 'close':closeModal();break;
     case 'listen':playSample();break;
-    case 'restart':wasPlaying=false;closeModal();setupComplete=false;step=-1;render(false,true);break;
+    case 'restart':wasPlaying=false;closeModal();step=-1;render(false,true);break;
   }
 }
 root.addEventListener('click',e=>{

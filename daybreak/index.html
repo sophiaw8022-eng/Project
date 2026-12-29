@@ -7,7 +7,8 @@
   <title>Raydio · Your morning brief</title>
   <meta name="application-name" content="Raydio">
   <meta name="apple-mobile-web-app-title" content="Raydio">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23F7F2EB'/%3E%3Cpath d='M7 20v1m6-7v13m7-19v24m7-18v13m6-7v1' stroke='%238B9A6E' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="The AI morning show built from your notifications.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMTUwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCI+CiAgPHJlY3Qgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNTAiIHJ4PSIzNiIgZmlsbD0iIzhCOUE2RSIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y3RjJFQiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTQzIDU0IDg4IDI2IiBzdHJva2Utd2lkdGg9IjYuNSIvPgogICAgPHJlY3QgeD0iMjQiIHk9IjU0IiB3aWR0aD0iMTAyIiBoZWlnaHQ9IjYxIiByeD0iMjAiLz4KICAgIDxwYXRoIGQ9Ik00MiA4NUM1MCA4NSA1MCA3MC41IDU3LjUgNzAuNVM2NiAxMDAgNzQuNSAxMDBDODMgMTAwIDgxLjUgNzkuNSA5MSA3OS41UTk2IDc5LjUgOTkgODUiIHN0cm9rZS13aWR0aD0iNyIvPgogIDwvZz4KICA8ZyBmaWxsPSIjRjdGMkVCIj48Y2lyY2xlIGN4PSI4OCIgY3k9IjI2IiByPSI2LjUiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI4NSIgcj0iMy43Ii8+PC9nPgo8L3N2Zz4K">
   <style>/* Inter
 Google Inc.
 
@@ -163,7 +164,11 @@ h1,h2,h3,p{margin:0}
 #navigation{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);min-height:44px;flex:none;margin-top:clamp(0px,calc(var(--unit) * 2 - 14px),9px)}
 .brand,.back,.step-list,.primary,.text-button,.tool-row,.choice,.row,.stepper,.topic,.listen,.chip,.round,.chip-list,.pill,.mini-icons,.adjust,.voice-choice,.close{display:flex;align-items:center}
 .brand{gap:7px;font-weight:685;font-size:1.0625rem;letter-spacing:-.048em}
-.brand svg{width:23px;height:23px}
+.brand img{width:26px;height:26px}
+#page.welcome{min-height:100%;display:grid;place-items:center;text-align:center;padding-block:32px 12px}
+.welcome-copy img{width:clamp(90px,28cqw,118px);height:auto;display:block;margin:0 auto clamp(26px,4cqh,38px)}
+.welcome-copy h1{font-size:clamp(1.85rem,9.3cqw,2.4rem);line-height:1.14;letter-spacing:-.055em;font-weight:670}
+.welcome-copy p{margin:14px auto 0;max-width:17em;line-height:1.45;color:var(--muted);font-size:clamp(1rem,4.45cqw,1.12rem);letter-spacing:-.022em;text-wrap:balance}
 .brand{transition:opacity .19s ease,transform .3s ease}
 .brand svg,.hero{color:var(--sage)}
 .centered .brand{opacity:0;transform:translateX(-8px);pointer-events:none}
@@ -1664,7 +1669,7 @@ const defaultState = {
   voice:'Willow', tone:'Gentle', speed:1, interests:{}, muted:[], blocked:[]
 };
 const appIds = Object.keys(names), mainApps = appIds.slice(0,12), extraApps = appIds.slice(12);
-let state = {...defaultState}, step = 0, modal = null, anchor, draft, stored=true;
+let state = {...defaultState}, step = -1, modal = null, anchor, draft, stored=true;
 try {
   const saved = JSON.parse(localStorage.getItem(key));
   if (saved && saved.voice in voices && saved.tone in tones && saved.apps?.length && saved.apps.every(id => appIds.includes(id))) {
@@ -1683,10 +1688,18 @@ const mins = n => `${n} ${n===1?'minute':'minutes'}`;
 function intro(title) {
   return `<div class="intro">${illustration(step)}<h1 tabindex="-1">${title}</h1></div>`;
 }
+const radioMark=`<img src="${$('link[rel=icon]').href}" alt="" draggable="false">`;
+function welcomePage(){
+  return `<div class="welcome-copy">${radioMark}
+    <h1 tabindex="-1">Raydios are back.</h1>
+    <p>The AI morning show built from your notifications.</p></div>`;
+}
 function brand() {
-  return `<div class="brand">${icon('voice',23)}Raydio</div>`;
+  return `<div class="brand">${radioMark}Raydio</div>`;
 }
 function updateHeader(){
+  nav.hidden=step===-1;
+  if(nav.hidden)return;
   // Keep the same segments mounted so an interrupted transition can reverse.
   if(!nav.firstElementChild) {
     nav.innerHTML=brand()+`<div role="progressbar" class="step-list" aria-label="Step" aria-valuemin="1" aria-valuemax="4">
@@ -1804,9 +1817,9 @@ function render(initial=false, backwards=false){
   orb=null;
   root.classList.toggle('player',step===4);
   updateHeader();
-  page.className = ['apps','duration','timing','voice','orb-page'][step];
+  page.className = step===-1?'welcome':['apps','duration','timing','voice','orb-page'][step];
   page.dataset.view='';
-  page.innerHTML = screens[step]();
+  page.innerHTML = step===-1?welcomePage():screens[step]();
   if(step===4)orb=mountOrb($('.orb'),motionOff);
   const showBack = step>0 && step<4;
   const back = showBack ? `<button class="back" data-action="back">${icon('back',19)+'Back'}</button>` : '';
@@ -2030,7 +2043,7 @@ function press(button){
     case 'apply':applyModal();break;
     case 'close':closeModal();break;
     case 'listen':playSample();break;
-    case 'restart':wasPlaying=false;closeModal();step=0;render(false,true);break;
+    case 'restart':wasPlaying=false;closeModal();step=-1;render(false,true);break;
   }
 }
 root.addEventListener('click',e=>{
